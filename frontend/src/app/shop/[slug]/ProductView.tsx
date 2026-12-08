@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Check, ChevronLeft, Gift, PenLine, Truck } from "lucide-react";
-import { addOns, formatAED, products, type Product } from "@/lib/data";
+import { formatAED, type Product } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
 import { useCart } from "@/lib/cart";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
@@ -18,6 +19,7 @@ const views = [
 
 export function ProductView({ p }: { p: Product }) {
   const { add } = useCart();
+  const { addOns, products } = useCatalog();
   const [size, setSize] = useState(p.sizes[Math.min(1, p.sizes.length - 1)].id);
   const [extras, setExtras] = useState<string[]>([]);
   const [note, setNote] = useState("");
@@ -25,7 +27,7 @@ export function ProductView({ p }: { p: Product }) {
   const [added, setAdded] = useState(false);
 
   const s = p.sizes.find((x) => x.id === size)!;
-  const total = useMemo(() => s.price + extras.reduce((t, id) => t + (addOns.find((a) => a.id === id)?.price ?? 0), 0), [s, extras]);
+  const total = useMemo(() => s.price + extras.reduce((t, id) => t + (addOns.find((a) => a.id === id)?.price ?? 0), 0), [s, extras, addOns]);
   const related = products.filter((x) => x.slug !== p.slug && x.occasions.some((o) => p.occasions.includes(o))).slice(0, 4);
 
   const onAdd = () => {
@@ -38,6 +40,8 @@ export function ProductView({ p }: { p: Product }) {
       qty: 1,
       addOns: extras.map((id) => addOns.find((a) => a.id === id)!.label),
       note: note || undefined,
+      sizeId: s.id,
+      addOnIds: extras,
     });
     setAdded(true);
     setTimeout(() => setAdded(false), 2200);

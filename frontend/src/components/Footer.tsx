@@ -1,6 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { shop } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
 import { Newsletter } from "./Newsletter";
 
 const cols = [
@@ -10,6 +12,7 @@ const cols = [
 ];
 
 export function Footer() {
+  const { shop } = useCatalog();
   return (
     <footer className="relative overflow-hidden bg-primary text-white">
       <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#7a3b42] opacity-40 blur-[120px]" />

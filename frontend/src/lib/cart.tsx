@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from "react";
-import { shop } from "./data";
+import type { CustomSpec } from "./api";
+import { useCatalog } from "./catalog-context";
 
 export type CartLine = {
   id: string; // unique line id
@@ -14,6 +15,10 @@ export type CartLine = {
   addOns: string[];
   note?: string;
   custom?: boolean;
+  // what the order API needs to price the line on the server
+  sizeId?: string;
+  addOnIds?: string[];
+  customSpec?: CustomSpec;
 };
 
 type CartState = {
@@ -62,6 +67,7 @@ const setLines = (fn: (prev: CartLine[]) => CartLine[]) => write(fn(read()));
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const lines = useSyncExternalStore(subscribe, read, () => EMPTY);
   const [open, setOpen] = useState(false);
+  const { shop } = useCatalog();
 
   const add = useCallback((line: Omit<CartLine, "id">) => {
     setLines((prev) => [...prev, { ...line, id: `${line.slug}-${Date.now()}` }]);
@@ -91,7 +97,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       open,
       setOpen,
     };
-  }, [lines, add, setQty, remove, clear, open]);
+  }, [lines, add, setQty, remove, clear, open, shop]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

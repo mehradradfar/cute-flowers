@@ -1,6 +1,9 @@
-import { occasions } from "@/lib/data";
+"use client";
+
+import { useCatalog } from "@/lib/catalog-context";
 
 export function Marquee() {
+  const { occasions } = useCatalog();
   const items = [...occasions, ...occasions];
   return (
     <div className="relative overflow-hidden border-y border-primary/10 bg-surface py-6" aria-hidden>

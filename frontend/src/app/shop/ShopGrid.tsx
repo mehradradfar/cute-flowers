@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { SlidersHorizontal } from "lucide-react";
-import { products, occasions, palettes } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
 import { ProductCard } from "@/components/ProductCard";
 
 const types = ["Bouquet", "Box", "Vase", "Plant"] as const;
@@ -15,6 +15,7 @@ const sorts = [
 ];
 
 export function ShopGrid() {
+  const { products, occasions, palettes } = useCatalog();
   const params = useSearchParams();
   const [occasion, setOccasion] = useState<string | null>(params.get("occasion"));
   const [type, setType] = useState<string | null>(params.get("type"));
@@ -34,7 +35,7 @@ export function ShopGrid() {
     if (sort === "low") l = [...l].sort((a, b) => a.price - b.price);
     if (sort === "high") l = [...l].sort((a, b) => b.price - a.price);
     return l;
-  }, [occasion, type, palette, maxPrice, sort]);
+  }, [products, occasion, type, palette, maxPrice, sort]);
 
   const reset = () => {
     setOccasion(null);

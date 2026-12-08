@@ -4,12 +4,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, CreditCard, Lock } from "lucide-react";
+import { Check, Lock } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { deliverySlots, formatAED } from "@/lib/data";
+import { formatAED } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
+import { api, apiEnabled, ApiError } from "@/lib/api";
 
 const steps = ["Recipient", "Delivery", "Payment"];
-const emirates = ["Dubai Marina", "Downtown Dubai", "Meydan", "Business Bay", "Jumeirah", "Palm Jumeirah", "Al Barsha", "Dubai Hills", "Other area in Dubai"];
 
 function localISO(d: Date) {
   const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
@@ -18,20 +19,52 @@ function localISO(d: Date) {
 
 export function CheckoutFlow() {
   const { lines, subtotal, delivery, total, clear } = useCart();
+  const { deliveryAreas: emirates, deliverySlots } = useCatalog();
   const [step, setStep] = useState(0);
-  const [done, setDone] = useState<string | null>(null);
+  const [done, setDone] = useState<{ number: string; payment: string; total: number } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const today = useMemo(() => localISO(new Date()), []);
-  const [form, setForm] = useState({ senderName: "", senderPhone: "", email: "", name: "", phone: "", area: emirates[0], address: "", date: today, slot: deliverySlots[1], card: "", pay: "card" });
+  const [form, setForm] = useState({ senderName: "", senderPhone: "", email: "", name: "", phone: "", area: emirates[0] ?? "", address: "", date: today, slot: deliverySlots[1] ?? deliverySlots[0] ?? "", card: "", pay: "card" });
   const up = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const place = async () => {
+    if (!apiEnabled) {
+      setDone({ number: "CF-" + Math.floor(100000 + Math.random() * 899999), payment: "preview", total });
+      clear();
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const order = await api<{ number: string; payment_status: string; total: number }>("orders", {
+        body: {
+          sender_name: form.senderName, sender_phone: form.senderPhone, email: form.email,
+          recipient_name: form.name, recipient_phone: form.phone, area: form.area, address: form.address,
+          delivery_date: form.date, delivery_slot: form.slot, card_message: form.card, payment_method: form.pay,
+          items: lines.map((l) =>
+            l.customSpec
+              ? { custom: l.customSpec, qty: l.qty }
+              : { product: l.slug, size: l.sizeId, add_ons: l.addOnIds ?? [], note: l.note ?? "", qty: l.qty },
+          ),
+        },
+      });
+      setDone({ number: order.number, payment: order.payment_status, total: order.total });
+      clear();
+    } catch (err) {
+      const f = err instanceof ApiError ? err.fields : {};
+      if (f.area || f.delivery_date || f.delivery_slot || f.address) setStep(1);
+      else if (f.sender_name || f.sender_phone || f.email || f.recipient_name || f.recipient_phone) setStep(0);
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const next = (e: React.FormEvent) => {
     e.preventDefault();
     if (step < 2) setStep(step + 1);
-    else {
-      const id = "CF-" + Math.floor(100000 + Math.random() * 899999);
-      setDone(id);
-      clear();
-    }
+    else void place();
   };
 
   if (done)
@@ -41,10 +74,12 @@ export function CheckoutFlow() {
           <Check size={42} />
         </motion.div>
         <h1 className="h-display mt-8 text-[clamp(44px,6vw,80px)] text-primary">Thank you</h1>
-        <p className="mt-3 max-w-md text-[17px] text-ink-soft">Your order <b className="text-primary">{done}</b> is confirmed. We&apos;ll send updates on WhatsApp as our florists prepare it.</p>
-        <p className="mt-2 text-[13px] text-ink-soft">This is a design preview, so no payment was taken.</p>
+        <p className="mt-3 max-w-md text-[17px] text-ink-soft">Your order <b className="text-primary">{done.number}</b> is confirmed. We&apos;ve emailed your receipt and we&apos;ll send updates on WhatsApp as our florists prepare it.</p>
+        {done.payment === "preview" && <p className="mt-2 text-[13px] text-ink-soft">This is a design preview, so no order was sent and no payment was taken.</p>}
+        {done.payment === "pending" && <p className="mt-2 max-w-md text-[14px] text-ink-soft">We&apos;ll send you a secure payment link for {formatAED(done.total)} shortly.</p>}
+        {done.payment === "on_delivery" && <p className="mt-2 text-[14px] text-ink-soft">Please have {formatAED(done.total)} ready for the driver.</p>}
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href={`/track-order?id=${done}`} className="btn btn-primary">Track this order</Link>
+          <Link href={`/track-order?id=${done.number}`} className="btn btn-primary">Track this order</Link>
           <Link href="/shop" className="btn btn-ghost">Keep browsing</Link>
         </div>
       </section>
@@ -106,21 +141,15 @@ export function CheckoutFlow() {
                       <button type="button" key={id} onClick={() => setForm((f) => ({ ...f, pay: id }))} aria-pressed={form.pay === id} className="chip h-14 justify-center">{l}</button>
                     ))}
                   </div>
-                  {form.pay === "card" && (
-                    <>
-                      <div className="sm:col-span-2"><label className="label" htmlFor="cn">Card number</label><div className="relative"><input id="cn" inputMode="numeric" className="field pl-12" placeholder="1234 1234 1234 1234" /><CreditCard size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-outline" /></div></div>
-                      <div><label className="label" htmlFor="ex">Expiry</label><input id="ex" className="field" placeholder="MM / YY" /></div>
-                      <div><label className="label" htmlFor="cv">CVC</label><input id="cv" className="field" placeholder="123" /></div>
-                    </>
-                  )}
-                  <p className="flex items-center gap-2 text-[13px] text-ink-soft sm:col-span-2"><Lock size={14} /> Payments are encrypted. The payment provider is connected in the next step.</p>
+                  <p className="flex items-center gap-2 text-[14px] text-ink-soft sm:col-span-2"><Lock size={14} /> {form.pay === "cod" ? "Pay the driver in cash or by card when your flowers arrive." : "After you place the order, you'll pay on a secure payment page. We never see your card details."}</p>
                 </>
               )}
             </motion.div>
           </AnimatePresence>
+          {error && <p role="alert" className="mt-6 rounded-2xl bg-primary/8 px-4 py-3 text-[14px] font-medium text-primary">{error}</p>}
           <div className="mt-8 flex items-center justify-between gap-3">
             {step > 0 ? <button type="button" onClick={() => setStep(step - 1)} className="btn btn-ghost">Back</button> : <Link href="/cart" className="btn btn-ghost">Edit bag</Link>}
-            <button className="btn btn-primary h-14 px-8" disabled={lines.length === 0}>{step < 2 ? "Continue" : `Place order · ${formatAED(total)}`}</button>
+            <button className="btn btn-primary h-14 px-8" disabled={lines.length === 0 || busy}>{step < 2 ? "Continue" : busy ? "Placing order…" : `Place order · ${formatAED(total)}`}</button>
           </div>
         </form>
 

@@ -5,7 +5,8 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { products, formatAED } from "@/lib/data";
+import { formatAED } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
 
 /** Pinned section: vertical scroll moves the collection sideways. */
 export function Collection() {
@@ -13,6 +14,7 @@ export function Collection() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], ["0%", "-62%"]);
   const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const { products } = useCatalog();
   const items = products.slice(0, 7);
 
   return (

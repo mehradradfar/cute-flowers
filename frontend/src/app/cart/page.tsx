@@ -5,11 +5,13 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { formatAED, shop } from "@/lib/data";
+import { formatAED } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
 import { PageHeader } from "@/components/PageHeader";
 import { useState } from "react";
 
 export default function CartPage() {
+  const { shop } = useCatalog();
   const { lines, setQty, remove, subtotal, delivery, total } = useCart();
   const [code, setCode] = useState("");
   const [codeMsg, setCodeMsg] = useState("");

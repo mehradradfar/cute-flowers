@@ -34,7 +34,7 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
       </Link>
       <button
         onClick={() =>
-          add({ slug: p.slug, name: p.name, image: p.image, sizeLabel: p.sizes[0].label, unitPrice: p.sizes[0].price, qty: 1, addOns: [] })
+          add({ slug: p.slug, name: p.name, image: p.image, sizeLabel: p.sizes[0].label, unitPrice: p.sizes[0].price, qty: 1, addOns: [], sizeId: p.sizes[0].id })
         }
         className="glass absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-primary opacity-100 transition-all duration-500 hover:scale-110 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
         aria-label={`Quick add ${p.name}, ${p.sizes[0].label}`}

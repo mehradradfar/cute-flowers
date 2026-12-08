@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { palettes } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
 import { Reveal } from "../Reveal";
 
 export function CustomTeaser() {
+  const { palettes } = useCatalog();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const rotate = useTransform(scrollYProgress, [0, 1], [-25, 25]);

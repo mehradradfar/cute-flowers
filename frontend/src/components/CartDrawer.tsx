@@ -6,10 +6,12 @@ import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { formatAED, shop } from "@/lib/data";
+import { formatAED } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
 import { lockScroll } from "./SmoothScroll";
 
 export function CartDrawer() {
+  const { shop } = useCatalog();
   const { open, setOpen, lines, setQty, remove, subtotal, delivery, total } = useCart();
 
   useEffect(() => {

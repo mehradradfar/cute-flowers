@@ -3,15 +3,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Sparkles, Wand2 } from "lucide-react";
-import { flowerTypes, formatAED, occasions, palettes } from "@/lib/data";
+import { formatAED } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
 import { useCart } from "@/lib/cart";
 
-const budgets = [
-  { id: "b1", label: "AED 250 – 400", min: 250 },
-  { id: "b2", label: "AED 400 – 600", min: 400 },
-  { id: "b3", label: "AED 600 – 900", min: 600 },
-  { id: "b4", label: "AED 900+", min: 900 },
-];
 
 function Step({ n, title, children, muted = false }: { n: number; title: string; children: React.ReactNode; muted?: boolean }) {
   return (
@@ -27,7 +22,8 @@ function Step({ n, title, children, muted = false }: { n: number; title: string;
 
 export function CustomBuilder() {
   const { add } = useCart();
-  const [budget, setBudget] = useState(budgets[1].id);
+  const { budgets, flowerTypes, occasions, palettes } = useCatalog();
+  const [budget, setBudget] = useState(budgets[Math.min(1, budgets.length - 1)]?.id ?? "");
   const [florist, setFlorist] = useState(false);
   const [palette, setPalette] = useState<string | null>("blush");
   const [flowers, setFlowers] = useState<string[]>(["Peonies", "Roses"]);
@@ -35,7 +31,7 @@ export function CustomBuilder() {
   const [notes, setNotes] = useState("");
   const [added, setAdded] = useState(false);
 
-  const b = budgets.find((x) => x.id === budget)!;
+  const b = budgets.find((x) => x.id === budget) ?? budgets[0];
   const pal = palettes.find((p) => p.id === palette);
   const colors = florist || !pal ? ["#f2b8be", "#e6d3be", "#7a3b42"] : pal.colors;
 
@@ -50,6 +46,7 @@ export function CustomBuilder() {
       addOns: [],
       note: notes || undefined,
       custom: true,
+      customSpec: { budget: b.id, florist, palette, flowers, occasion, notes },
     });
     setAdded(true);
     setTimeout(() => setAdded(false), 2400);

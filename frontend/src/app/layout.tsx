@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
+import { CatalogProvider } from "@/lib/catalog-context";
+import { getCatalog } from "@/lib/catalog";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
@@ -28,10 +30,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#380002" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const catalog = await getCatalog();
   return (
     <html lang="en" className={`${montserrat.variable} ${calming.variable} ${billa.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
+        <CatalogProvider value={catalog}>
         <CartProvider>
           <SmoothScroll />
           <Nav />
@@ -39,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <CartDrawer />
         </CartProvider>
+        </CatalogProvider>
       </body>
     </html>
   );

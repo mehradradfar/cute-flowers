@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Clock, MapPin, MessageCircle } from "lucide-react";
-import { shop } from "@/lib/data";
+import { useCatalog } from "@/lib/catalog-context";
 
 export function Visit() {
+  const { shop } = useCatalog();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);

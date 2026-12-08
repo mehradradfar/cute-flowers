@@ -1,8 +1,11 @@
-import { products } from "@/lib/data";
+"use client";
+
+import { useCatalog } from "@/lib/catalog-context";
 import { ProductCard } from "../ProductCard";
 import { Reveal } from "../Reveal";
 
 export function Bestsellers() {
+  const { products } = useCatalog();
   return (
     <section className="container-x pb-[clamp(80px,10vw,150px)]">
       <Reveal><p className="eyebrow">Loved this week</p></Reveal>
