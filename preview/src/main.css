@@ -1,0 +1,11 @@
+@import "../../frontend/src/app/globals.css";
+@source "../../frontend/src";
+
+@font-face { font-family: "Montserrat CF"; src: url("../../frontend/src/app/fonts/Montserrat-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Montserrat CF"; src: url("../../frontend/src/app/fonts/Montserrat-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Montserrat CF"; src: url("../../frontend/src/app/fonts/Montserrat-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Montserrat CF"; src: url("../../frontend/src/app/fonts/Montserrat-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Calming CF"; src: url("../../frontend/src/app/fonts/Calming.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Billa CF"; src: url("../../frontend/src/app/fonts/BillaMount-Regular.woff2") format("woff2"); font-display: swap; }
+
+:root { --font-montserrat: "Montserrat CF"; --font-calming: "Calming CF"; --font-billa: "Billa CF"; }
