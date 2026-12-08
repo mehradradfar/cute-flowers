@@ -1,0 +1,45 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import "./globals.css";
+import { CartProvider } from "@/lib/cart";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
+import { CartDrawer } from "@/components/CartDrawer";
+import { SmoothScroll } from "@/components/SmoothScroll";
+
+const montserrat = localFont({
+  variable: "--font-montserrat",
+  display: "swap",
+  src: [
+    { path: "./fonts/Montserrat-Light.woff2", weight: "300" },
+    { path: "./fonts/Montserrat-Regular.woff2", weight: "400" },
+    { path: "./fonts/Montserrat-Medium.woff2", weight: "500" },
+    { path: "./fonts/Montserrat-SemiBold.woff2", weight: "600" },
+  ],
+});
+const calming = localFont({ variable: "--font-calming", display: "swap", src: "./fonts/Calming.woff2" });
+const billa = localFont({ variable: "--font-billa", display: "swap", src: "./fonts/BillaMount-Regular.woff2" });
+
+export const metadata: Metadata = {
+  title: { default: "Cute Flowers — Boutique florist in Dubai", template: "%s · Cute Flowers" },
+  description:
+    "Fresh bouquets, elegant arrangements and custom floral designs from a boutique flower shop in Meydan, Dubai. Same-day delivery across Dubai.",
+};
+
+export const viewport: Viewport = { themeColor: "#380002" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${montserrat.variable} ${calming.variable} ${billa.variable} antialiased`}>
+      <body className="flex min-h-screen flex-col">
+        <CartProvider>
+          <SmoothScroll />
+          <Nav />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <CartDrawer />
+        </CartProvider>
+      </body>
+    </html>
+  );
+}

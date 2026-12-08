@@ -1,0 +1,66 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowRight } from "lucide-react";
+import { products, formatAED } from "@/lib/data";
+
+/** Pinned section: vertical scroll moves the collection sideways. */
+export function Collection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-62%"]);
+  const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const items = products.slice(0, 7);
+
+  return (
+    <section ref={ref} className="relative h-[330vh] bg-surface-low">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+        <div className="container-x flex items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow">The signature collection</p>
+            <h2 className="h-display mt-3 text-[clamp(40px,6vw,84px)] text-primary">Made to be remembered</h2>
+          </div>
+          <Link href="/shop" className="btn btn-ghost hidden sm:inline-flex">
+            Shop all <ArrowRight size={16} />
+          </Link>
+        </div>
+
+        <motion.div style={{ x }} className="mt-10 flex gap-5 pl-[max(5vw,20px)] will-change-transform sm:gap-7">
+          {items.map((p, i) => (
+            <Link
+              key={p.slug}
+              href={`/shop/${p.slug}`}
+              className="group relative block w-[72vw] shrink-0 sm:w-[38vw] lg:w-[27vw]"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-surface-container">
+                <Image src={p.image} alt={p.name} fill sizes="(max-width: 640px) 72vw, 30vw" className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]" />
+                <div className="glass absolute inset-x-3 bottom-3 flex items-center justify-between rounded-[22px] px-4 py-3">
+                  <div className="min-w-0">
+                    <p className="h-display truncate text-[20px] text-primary">{p.name}</p>
+                    <p className="text-[13px] text-ink-soft">from {formatAED(p.price)}</p>
+                  </div>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-transform duration-500 group-hover:rotate-[-45deg]">
+                    <ArrowRight size={16} />
+                  </span>
+                </div>
+                <span className="absolute left-4 top-4 text-[13px] font-medium text-ink/60 tabular-nums">0{i + 1}</span>
+              </div>
+            </Link>
+          ))}
+          <Link href="/shop" className="flex w-[60vw] shrink-0 items-center justify-center rounded-[32px] border border-dashed border-primary/25 sm:w-[30vw] lg:w-[22vw]">
+            <span className="h-display text-[32px] text-primary">See everything <ArrowRight className="inline" /></span>
+          </Link>
+        </motion.div>
+
+        <div className="container-x mt-10">
+          <div className="h-[2px] w-full overflow-hidden rounded-full bg-primary/10">
+            <motion.div style={{ width: progress }} className="h-full bg-primary" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

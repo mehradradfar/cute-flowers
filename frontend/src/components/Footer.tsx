@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { Logo } from "./Logo";
+import { shop } from "@/lib/data";
+import { Newsletter } from "./Newsletter";
+
+const cols = [
+  { title: "Shop", links: [["All flowers", "/shop"], ["Bouquets", "/shop?type=Bouquet"], ["Hatboxes", "/shop?type=Box"], ["Plants", "/shop?type=Plant"], ["Custom bouquet", "/custom-order"]] },
+  { title: "Help", links: [["Delivery & FAQ", "/faq"], ["Track an order", "/track-order"], ["Contact us", "/contact"], ["My account", "/profile"]] },
+  { title: "Cute Flowers", links: [["Our story", "/about"], ["Terms of service", "/terms"], ["Privacy policy", "/privacy"]] },
+];
+
+export function Footer() {
+  return (
+    <footer className="relative overflow-hidden bg-primary text-white">
+      <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#7a3b42] opacity-40 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-[#f2b8be] opacity-20 blur-[120px]" />
+      <div className="container-x relative grid gap-12 pb-10 pt-20 lg:grid-cols-[1.2fr_2fr]">
+        <div>
+          <Logo className="h-20 w-auto text-white" />
+          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/70">
+            A boutique flower shop in Meydan, Dubai. Fresh bouquets, elegant arrangements and custom designs for everyday moments and special occasions.
+          </p>
+          <Newsletter />
+        </div>
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+          {cols.map((c) => (
+            <div key={c.title}>
+              <p className="text-[13px] font-semibold text-white/50">{c.title}</p>
+              <ul className="mt-4 space-y-3">
+                {c.links.map(([label, href]) => (
+                  <li key={href}><Link href={href} className="text-[15px] text-white/85 transition-colors hover:text-white">{label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <p className="text-[13px] font-semibold text-white/50">Visit</p>
+            <address className="mt-4 space-y-3 text-[15px] not-italic text-white/85">
+              <p>{shop.address}</p>
+              <p>{shop.hours}</p>
+              <p>
+                <a href={`https://wa.me/${shop.whatsappIntl}`} className="hover:text-white">WhatsApp {shop.whatsapp}</a>
+              </p>
+              <p>
+                <a href={`tel:${shop.phoneIntl}`} className="hover:text-white">Call {shop.phone}</a>
+              </p>
+            </address>
+          </div>
+        </div>
+      </div>
+      <div className="container-x relative">
+        <div className="flex justify-center py-6" aria-hidden>
+          <Logo className="h-[clamp(120px,22vw,300px)] w-auto text-white/[0.07]" title="" />
+        </div>
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/10 py-6 text-[13px] text-white/50 sm:flex-row">
+          <p>© {new Date().getFullYear()} Cute Flowers. All rights reserved.</p>
+          <p>Prices in AED, including VAT.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
