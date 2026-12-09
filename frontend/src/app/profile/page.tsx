@@ -102,7 +102,7 @@ export default function ProfilePage() {
         </div>
         <button onClick={logout} className="btn btn-ghost"><LogOut size={16} /> Log out</button>
       </div>
-      <div className="mt-10 grid gap-8 lg:grid-cols-[260px_1fr]">
+      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
         <nav className="flex gap-2 overflow-x-auto lg:flex-col" aria-label="Account">
           {tabs.map(({ id, label, icon: I }) => (
             <button key={id} onClick={() => setTab(id)} className="relative flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-[15px] font-medium">
@@ -138,7 +138,7 @@ export default function ProfilePage() {
             </ul>
           ))}
           {tab === "addresses" && (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {addresses.map((a) => (
                 <div key={a.id} className={`relative rounded-[22px] border bg-white p-5 ${a.is_default ? "border-primary" : "border-outline-soft"}`}>
                   <p className="font-semibold">{a.label}</p>
@@ -148,7 +148,7 @@ export default function ProfilePage() {
                 </div>
               ))}
               {adding ? (
-                <form onSubmit={addAddress} className="grid gap-3 rounded-[22px] bg-white p-5 sm:col-span-2 sm:grid-cols-2">
+                <form onSubmit={addAddress} className="grid grid-cols-1 gap-3 rounded-[22px] bg-white p-5 sm:col-span-2 sm:grid-cols-2">
                   <div><label className="label" htmlFor="al">Label</label><input id="al" name="label" required className="field" defaultValue="Home" /></div>
                   <div><label className="label" htmlFor="aa">Area</label><select id="aa" name="area" className="field">{deliveryAreas.map((a) => <option key={a}>{a}</option>)}</select></div>
                   <div className="sm:col-span-2"><label className="label" htmlFor="ad2">Building, apartment or villa</label><input id="ad2" name="address" required className="field" /></div>
@@ -160,7 +160,7 @@ export default function ProfilePage() {
             </div>
           )}
           {tab === "details" && (
-            <form key={me ? "loaded" : "empty"} className="grid gap-5 sm:grid-cols-2" onSubmit={saveDetails}>
+            <form key={me ? "loaded" : "empty"} className="grid grid-cols-1 gap-5 sm:grid-cols-2" onSubmit={saveDetails}>
               <div><label className="label" htmlFor="fn">Full name</label><input id="fn" name="name" className="field" defaultValue={me?.name ?? ""} placeholder="Your name" /></div>
               <div><label className="label" htmlFor="ph">Mobile</label><input id="ph" className="field" defaultValue={me?.phone ?? ""} placeholder="05X XXX XXXX" readOnly={apiEnabled} /></div>
               <div className="sm:col-span-2"><label className="label" htmlFor="em2">Email</label><input id="em2" name="email" type="email" className="field" defaultValue={me?.email ?? ""} placeholder="you@email.com" /></div>

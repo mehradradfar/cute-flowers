@@ -53,7 +53,7 @@ export function ProductView({ p }: { p: Product }) {
         <Link href="/shop" className="inline-flex items-center gap-1 text-[14px] font-medium text-ink-soft hover:text-primary">
           <ChevronLeft size={16} /> Back to the collection
         </Link>
-        <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <motion.div
               initial={{ opacity: 0, scale: 0.96, filter: "blur(10px)" }}
@@ -120,7 +120,7 @@ export function ProductView({ p }: { p: Product }) {
 
             <div className="mt-8">
               <p className="label">Make it extra special</p>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {addOns.map((a) => {
                   const on = extras.includes(a.id);
                   return (
@@ -157,7 +157,7 @@ export function ProductView({ p }: { p: Product }) {
               </button>
             </div>
 
-            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+            <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {[
                 { icon: Truck, t: "Same-day delivery", d: "Order by 6pm, Dubai" },
                 { icon: PenLine, t: "Hand-written card", d: "Included, free" },
@@ -193,7 +193,7 @@ export function ProductView({ p }: { p: Product }) {
       {related.length > 0 && (
         <section className="container-x pb-28">
           <h2 className="h-display text-[clamp(34px,4vw,56px)] text-primary">You may also love</h2>
-          <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((r, i) => (
               <Reveal key={r.slug} delay={i * 0.06}><ProductCard p={r} /></Reveal>
             ))}

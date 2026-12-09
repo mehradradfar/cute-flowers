@@ -18,12 +18,12 @@ export default function ContactPage() {
     <>
       <PageHeader eyebrow="Contact" title="We'd love to hear from you" intro="Visit the boutique in Meydan, message us on WhatsApp for the fastest reply, or send a note below." />
       <ShopLocation />
-      <section className="container-x grid items-start gap-8 pb-28 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
+      <section className="container-x grid grid-cols-1 items-start gap-8 pb-28 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
         <div className="lg:sticky lg:top-32">
           <p className="eyebrow">Get in touch</p>
           <h2 className="h-display mt-2 text-[clamp(34px,4vw,52px)] text-primary">Talk to a florist</h2>
           <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">For orders, custom designs, events and corporate gifting. We usually reply within a few hours.</p>
-          <ul className="mt-7 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+          <ul className="mt-7 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
             {items.map(({ icon: I, label, value, href }) => {
               const inner = (
                 <>

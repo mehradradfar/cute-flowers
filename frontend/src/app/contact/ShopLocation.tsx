@@ -34,7 +34,7 @@ export function ShopLocation() {
   const { shop } = useCatalog();
   return (
     <section id="visit" className="container-x scroll-mt-28 pb-16">
-      <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.15fr_1fr]">
         <motion.figure initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="relative min-h-[360px] overflow-hidden rounded-[36px] lg:min-h-[460px]">
           <Image src="/images/boutique.jpg" alt="Inside the Cute Flowers boutique in Azizi Riviera 8, Meydan" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />

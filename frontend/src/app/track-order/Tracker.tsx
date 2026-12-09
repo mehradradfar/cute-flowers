@@ -72,7 +72,7 @@ export function Tracker() {
           {cancelled ? (
             <p className="h-display mt-6 text-[28px] text-primary">This order was cancelled. Contact us if that&apos;s unexpected.</p>
           ) : (
-            <ol className="relative mt-8 grid gap-6 md:grid-cols-5">
+            <ol className="relative mt-8 grid grid-cols-1 gap-6 md:grid-cols-5">
               {stages.map(({ id: sid, icon: I, t, d }, i) => {
                 const at = when(sid);
                 return (

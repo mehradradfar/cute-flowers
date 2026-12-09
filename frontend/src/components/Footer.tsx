@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-primary text-white">
       <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#7a3b42] opacity-40 blur-[120px]" />
       <div className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-[#f2b8be] opacity-20 blur-[120px]" />
-      <div className="container-x relative grid gap-12 pb-10 pt-20 lg:grid-cols-[1.2fr_2fr]">
+      <div className="container-x relative grid grid-cols-1 gap-12 pb-10 pt-20 lg:grid-cols-[1.2fr_2fr]">
         <div>
           <Logo className="h-20 w-auto text-white" />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/70">

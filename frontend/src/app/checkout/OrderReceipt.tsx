@@ -118,7 +118,7 @@ export function OrderReceipt({ r }: { r: Receipt }) {
               <span className="absolute inset-x-6 top-1/2 border-t-2 border-dashed border-primary/15" />
             </div>
 
-            <div className="grid gap-6 px-7 pb-8 pt-3 sm:grid-cols-[1fr_130px] sm:px-9">
+            <div className="grid grid-cols-1 gap-6 px-7 pb-8 pt-3 sm:grid-cols-[1fr_130px] sm:px-9">
               <ul className="space-y-3 text-[14px]">
                 <li className="flex gap-3"><User size={17} className="mt-0.5 shrink-0 text-primary" /><span><b className="font-semibold">{r.recipient}</b>{r.recipientPhone && <span className="text-ink-soft"> · {r.recipientPhone}</span>}</span></li>
                 <li className="flex gap-3"><MapPin size={17} className="mt-0.5 shrink-0 text-primary" /><span>{r.address}, {r.area}</span></li>

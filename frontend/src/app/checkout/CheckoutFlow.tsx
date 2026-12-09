@@ -103,10 +103,10 @@ export function CheckoutFlow() {
         ))}
       </ol>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1.5fr_1fr]">
         <form onSubmit={next} className="rounded-[32px] bg-surface-low p-6 sm:p-9">
           <AnimatePresence mode="wait">
-            <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="grid gap-5 sm:grid-cols-2">
+            <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {step === 0 && (
                 <>
                   <h2 className="h-display text-[28px] text-primary sm:col-span-2">Who are they from?</h2>
@@ -149,7 +149,7 @@ export function CheckoutFlow() {
                     </div>
                   </div>
                   {form.cardFace !== "none" && (
-                    <div className="grid gap-5 sm:col-span-2 sm:grid-cols-[1fr_190px]">
+                    <div className="grid grid-cols-1 gap-5 sm:col-span-2 sm:grid-cols-[1fr_190px]">
                       <div className="flex flex-col">
                         <label className="label" htmlFor="cm">Your message (optional)</label>
                         <div className="relative flex flex-1 flex-col">
@@ -165,7 +165,7 @@ export function CheckoutFlow() {
               {step === 2 && (
                 <>
                   <h2 className="h-display text-[28px] text-primary sm:col-span-2">Payment</h2>
-                  <div className="grid gap-2 sm:col-span-2 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:col-span-2 sm:grid-cols-3">
                     {[["card", "Card"], ["apple", "Apple Pay"], ["cod", "Cash on delivery"]].map(([id, l]) => (
                       <button type="button" key={id} onClick={() => setForm((f) => ({ ...f, pay: id }))} aria-pressed={form.pay === id} className="chip h-14 justify-center">{l}</button>
                     ))}

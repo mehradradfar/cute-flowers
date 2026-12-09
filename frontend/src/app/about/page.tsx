@@ -24,7 +24,7 @@ export default function AboutPage() {
       <section className="container-x">
         <ParallaxImage src="/images/hero-atelier.jpg" alt="A florist wrapping a bouquet in the Cute Flowers atelier" className="aspect-[16/9] rounded-[40px]" />
       </section>
-      <section className="container-x grid gap-12 py-[clamp(80px,10vw,150px)] lg:grid-cols-2">
+      <section className="container-x grid grid-cols-1 gap-12 py-[clamp(80px,10vw,150px)] lg:grid-cols-2">
         <Reveal>
           <h2 className="h-display text-[clamp(38px,5vw,68px)] text-primary">A soft, charming and <span className="script">modern</span> florist</h2>
         </Reveal>
@@ -37,7 +37,7 @@ export default function AboutPage() {
         </Reveal>
       </section>
       <section className="bg-surface-low py-[clamp(80px,10vw,140px)]">
-        <div className="container-x grid gap-5 md:grid-cols-3">
+        <div className="container-x grid grid-cols-1 gap-5 md:grid-cols-3">
           {values.map((v, i) => (
             <Reveal key={v.t} delay={i * 0.1}>
               <div className="glass h-full rounded-[32px] p-8">
@@ -49,7 +49,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-      <section className="container-x grid items-center gap-10 py-[clamp(80px,10vw,150px)] lg:grid-cols-2">
+      <section className="container-x grid grid-cols-1 items-center gap-10 py-[clamp(80px,10vw,150px)] lg:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[36px]">
           <Image src="/images/petal.jpg" alt="Macro of a burgundy petal" fill sizes="(max-width: 1024px) 90vw, 45vw" className="object-cover" />
         </div>

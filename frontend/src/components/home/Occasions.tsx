@@ -41,7 +41,7 @@ export function Occasions() {
         </div>
         <Reveal delay={0.2}><Link href="/shop" className="btn btn-ghost">All occasions</Link></Reveal>
       </div>
-      <div className="mt-12 grid auto-rows-[300px] gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 grid grid-cols-1 auto-rows-[300px] gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((t, i) => (
           <Tile key={t.label} t={t} i={i} />
         ))}

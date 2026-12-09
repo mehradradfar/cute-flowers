@@ -18,7 +18,7 @@ export default function FaqPage() {
     <>
       <PageHeader eyebrow="Delivery & FAQ" title="Everything you need to know" intro="How delivery works, how to care for your flowers and answers to the questions we hear most." />
       <section className="container-x pb-16">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(({ icon: I, t, d }) => (
             <div key={t} className="rounded-[28px] bg-surface-low p-6">
               <I size={24} strokeWidth={1.5} className="text-primary" />
@@ -28,7 +28,7 @@ export default function FaqPage() {
           ))}
         </div>
       </section>
-      <section className="container-x grid gap-10 pb-28 lg:grid-cols-[1fr_2fr]">
+      <section className="container-x grid grid-cols-1 gap-10 pb-28 lg:grid-cols-[1fr_2fr]">
         <div>
           <h2 className="h-display text-[clamp(34px,4vw,54px)] text-primary">Questions</h2>
           <p className="mt-3 text-[15px] text-ink-soft">Can&apos;t find your answer? <Link href="/contact" className="font-semibold text-primary underline underline-offset-4">Contact us</Link>.</p>

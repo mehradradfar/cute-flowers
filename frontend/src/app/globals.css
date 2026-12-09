@@ -50,6 +50,7 @@
 html {
   background: var(--color-surface);
   scroll-padding-top: 96px;
+  overflow-x: clip;
 }
 
 body {

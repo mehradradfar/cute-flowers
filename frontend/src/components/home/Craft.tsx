@@ -31,7 +31,7 @@ export function Craft() {
   return (
     <section ref={ref} className="relative h-[300vh]">
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-        <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+        <div className="container-x grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <div className="relative aspect-[4/5] max-h-[78svh] w-full overflow-hidden rounded-[36px] bg-surface-container sm:aspect-[5/4] lg:aspect-[4/5]">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div

@@ -64,7 +64,7 @@ export function CustomBuilder() {
 
   return (
     <section className="container-x pb-28">
-      <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.5fr_1fr]">
         <div className="flex flex-col gap-5">
           <Step n={1} title="Your budget">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -75,7 +75,7 @@ export function CustomBuilder() {
           </Step>
 
           <Step n={2} title="How should we choose?">
-            <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label="How should we choose">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" role="radiogroup" aria-label="How should we choose">
               {modes.map(({ id, icon: I, title, text }) => {
                 const on = mode === id;
                 return (
@@ -134,7 +134,7 @@ export function CustomBuilder() {
           </AnimatePresence>
 
           <Step n={mode === "florist" ? 3 : 4} title="The details">
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label className="label" htmlFor="oc">Occasion</label>
                 <select id="oc" className="field" value={occasion} onChange={(e) => setOccasion(e.target.value)}>

@@ -29,7 +29,7 @@ export default function CartPage() {
             </div>
           </div>
         ) : (
-          <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.6fr_1fr]">
             <ul className="flex flex-col gap-4">
               <AnimatePresence initial={false}>
                 {lines.map((l) => (

@@ -16,7 +16,7 @@ export function CustomTeaser() {
   return (
     <section ref={ref} className="relative overflow-hidden bg-primary py-[clamp(90px,12vw,170px)] text-white">
       <div className="pointer-events-none absolute left-1/4 top-0 h-[600px] w-[600px] rounded-full bg-[#7a3b42] opacity-50 blur-[140px]" />
-      <div className="container-x relative grid items-center gap-16 lg:grid-cols-2">
+      <div className="container-x relative grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
         <div>
           <Reveal><p className="text-[13px] font-semibold text-blush">Custom bouquet</p></Reveal>
           <Reveal delay={0.1}>

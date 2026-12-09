@@ -38,7 +38,7 @@ export function ContactForm() {
             <button onClick={() => setSent(false)} className="btn btn-ghost mt-6">Write another</button>
           </motion.div>
         ) : (
-          <motion.form key="form" exit={{ opacity: 0 }} onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
+          <motion.form key="form" exit={{ opacity: 0 }} onSubmit={submit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <h2 className="h-display text-[30px] text-primary sm:col-span-2">Send us a note</h2>
             <div><label className="label" htmlFor="cn">Name</label><input id="cn" name="name" required className="field" autoComplete="name" /></div>
             <div><label className="label" htmlFor="cp">Mobile</label><input id="cp" name="phone" type="tel" className="field" placeholder="05X XXX XXXX" autoComplete="tel" /></div>

@@ -95,7 +95,7 @@ export function ShopGrid() {
       <AnimatePresence>
         {panel && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-            <div className="mt-4 grid gap-8 rounded-[28px] bg-surface-low p-6 md:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-8 rounded-[28px] bg-surface-low p-6 md:grid-cols-3">
               <div className="sm:hidden">
                 <label className="label" htmlFor="sort-m">Sort by</label>
                 <select id="sort-m" value={sort} onChange={(e) => setSort(e.target.value)} className="field">
@@ -132,7 +132,7 @@ export function ShopGrid() {
       </AnimatePresence>
 
       <p className="mt-8 text-[14px] text-ink-soft">{list.length} {list.length === 1 ? "design" : "designs"}</p>
-      <motion.div layout className="mt-6 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <motion.div layout className="mt-6 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
             <motion.div
