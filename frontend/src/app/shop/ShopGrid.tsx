@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { SlidersHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
 import { useCatalog } from "@/lib/catalog-context";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -23,6 +23,21 @@ export function ShopGrid() {
   const [maxPrice, setMaxPrice] = useState(600);
   const [sort, setSort] = useState("featured");
   const [panel, setPanel] = useState(false);
+  const rail = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const onRail = useCallback(() => {
+    const el = rail.current;
+    if (!el) return;
+    setEdges({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  }, []);
+  const slide = (dir: number) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.7, behavior: "smooth" });
+  useEffect(() => {
+    const el = rail.current;
+    if (!el) return;
+    const ro = new ResizeObserver(onRail);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [onRail]);
 
   const list = useMemo(() => {
     let l = products.filter(
@@ -46,20 +61,33 @@ export function ShopGrid() {
 
   return (
     <section className="container-x pb-28">
-      <div className="glass sticky top-[84px] z-30 -mx-2 flex flex-wrap items-center gap-2 rounded-[28px] p-2 sm:top-[92px]">
-        <div className="flex min-w-0 basis-full gap-2 overflow-x-auto [scrollbar-width:none] sm:basis-auto sm:flex-1">
-          <button className="chip shrink-0" aria-pressed={!occasion} onClick={() => setOccasion(null)}>All</button>
-          {occasions.map((o) => (
-            <button key={o.id} className="chip shrink-0" aria-pressed={occasion === o.id} onClick={() => setOccasion(occasion === o.id ? null : o.id)}>
-              {o.label}
+      <div className="glass sticky top-[84px] z-30 -mx-2 flex items-center gap-2 rounded-full p-2 sm:top-[92px]">
+        <div className="relative min-w-0 flex-1">
+          <div ref={rail} onScroll={onRail} className="flex snap-x gap-2 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <button className="chip shrink-0 snap-start" aria-pressed={!occasion} onClick={() => setOccasion(null)}>All</button>
+            {occasions.map((o) => (
+              <button key={o.id} className="chip shrink-0 snap-start" aria-pressed={occasion === o.id} onClick={() => setOccasion(occasion === o.id ? null : o.id)}>
+                {o.label}
+              </button>
+            ))}
+          </div>
+          {edges.left && (
+            <button onClick={() => slide(-1)} aria-label="Previous categories" className="absolute inset-y-0 left-0 flex w-14 items-center justify-start bg-gradient-to-r from-[#fffcfb] via-[#fffcfb]/90 to-transparent pl-1 text-primary">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-primary/10"><ChevronLeft size={16} /></span>
             </button>
-          ))}
+          )}
+          {edges.right && (
+            <button onClick={() => slide(1)} aria-label="More categories" className="absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-gradient-to-l from-[#fffcfb] via-[#fffcfb]/90 to-transparent pr-1 text-primary">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-primary/10"><ChevronRight size={16} /></span>
+            </button>
+          )}
         </div>
-        <button className="chip shrink-0" onClick={() => setPanel((v) => !v)} aria-expanded={panel}>
-          <SlidersHorizontal size={15} /> Filters
+        <span className="h-7 w-px shrink-0 bg-primary/10" aria-hidden />
+        <button className="chip shrink-0 px-3 sm:px-4" onClick={() => setPanel((v) => !v)} aria-expanded={panel} aria-label="Filters">
+          <SlidersHorizontal size={15} /> <span className="hidden sm:inline">Filters</span>
         </button>
         <label className="sr-only" htmlFor="sort">Sort</label>
-        <select id="sort" value={sort} onChange={(e) => setSort(e.target.value)} className="chip shrink-0 cursor-pointer pr-8">
+        <select id="sort" value={sort} onChange={(e) => setSort(e.target.value)} className="chip hidden shrink-0 cursor-pointer sm:block">
           {sorts.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
         </select>
       </div>
@@ -68,6 +96,12 @@ export function ShopGrid() {
         {panel && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
             <div className="mt-4 grid gap-8 rounded-[28px] bg-surface-low p-6 md:grid-cols-3">
+              <div className="sm:hidden">
+                <label className="label" htmlFor="sort-m">Sort by</label>
+                <select id="sort-m" value={sort} onChange={(e) => setSort(e.target.value)} className="field">
+                  {sorts.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+                </select>
+              </div>
               <div>
                 <p className="label">Type</p>
                 <div className="flex flex-wrap gap-2">

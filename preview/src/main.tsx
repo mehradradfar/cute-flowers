@@ -7,6 +7,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { FormErrors } from "@/components/FormErrors";
 import Home from "@/app/page";
 import Shop from "@/app/shop/page";
 import { ProductView } from "@/app/shop/[slug]/ProductView";
@@ -62,6 +63,7 @@ function App() {
   return (
     <CartProvider>
       <SmoothScroll />
+      <FormErrors />
       <Nav />
       <main className="flex min-h-[100svh] flex-1 flex-col [&>*:last-child]:flex-1">
         <Boundary k={path}>

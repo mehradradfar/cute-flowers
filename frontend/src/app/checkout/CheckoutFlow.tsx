@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Lock } from "lucide-react";
 import { useCart } from "@/lib/cart";
-import { CardFace, cardFaces, type CardFaceId } from "@/components/CardFace";
+import { CardFace, CardPair, cardFaces, type CardFaceId } from "@/components/CardFace";
 import { OrderReceipt, type Receipt } from "./OrderReceipt";
 import { formatAED } from "@/lib/data";
 import { useCatalog } from "@/lib/catalog-context";
@@ -133,9 +133,9 @@ export function CheckoutFlow() {
                     </div>
                   </div>
                   <div className="sm:col-span-2">
-                    <h3 className="h-display mt-4 text-[24px] text-primary">Choose their card</h3>
-                    <p className="mt-1 text-[14px] text-ink-soft">Every bouquet comes with a printed card. Pick a design and write your message.</p>
-                    <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-7" role="radiogroup" aria-label="Card design">
+                    <h3 className="h-display mt-4 text-[24px] text-primary">Choose the card cover</h3>
+                    <p className="mt-1 text-[14px] text-ink-soft">Every bouquet comes with a printed card. Pick a cover, and we print your message inside.</p>
+                    <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6" role="radiogroup" aria-label="Card cover">
                       {cardFaces.map((f) => (
                         <button type="button" key={f.id} role="radio" aria-checked={form.cardFace === f.id} onClick={() => setForm((x) => ({ ...x, cardFace: f.id }))} className="group flex flex-col self-start text-center">
                           <span className={`block rounded-[14px] p-1 transition-all ${form.cardFace === f.id ? "bg-primary/10 ring-2 ring-primary" : "ring-1 ring-transparent group-hover:ring-primary/20"}`}><CardFace face={f.id} /></span>
@@ -149,9 +149,15 @@ export function CheckoutFlow() {
                     </div>
                   </div>
                   {form.cardFace !== "none" && (
-                    <div className="grid items-start gap-5 sm:col-span-2 sm:grid-cols-[1fr_170px]">
-                      <div><label className="label" htmlFor="cm">Your message (optional)</label><textarea id="cm" className="field min-h-36" maxLength={240} value={form.card} onChange={up("card")} placeholder="Happy birthday, with love…" /><p className="mt-1 text-right text-[12px] text-ink-soft">{form.card.length}/240</p></div>
-                      <div aria-hidden className="max-w-[200px]"><p className="label">Preview</p><CardFace face={form.cardFace} message={form.card || " "} /></div>
+                    <div className="grid gap-5 sm:col-span-2 sm:grid-cols-[1fr_190px]">
+                      <div className="flex flex-col">
+                        <label className="label" htmlFor="cm">Your message (optional)</label>
+                        <div className="relative flex flex-1 flex-col">
+                          <textarea id="cm" className="field min-h-36 flex-1 resize-none pb-8" maxLength={240} value={form.card} onChange={up("card")} placeholder="Happy birthday, with love…" />
+                          <span className="pointer-events-none absolute bottom-3 right-4 text-[12px] text-ink-soft">{form.card.length}/240</span>
+                        </div>
+                      </div>
+                      <div aria-hidden className="max-w-[200px] sm:pl-6"><p className="label">Inside the card</p><CardPair face={form.cardFace} message={form.card} /></div>
                     </div>
                   )}
                 </>

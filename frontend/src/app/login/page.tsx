@@ -94,7 +94,7 @@ export default function LoginPage() {
             <motion.form key="code" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} onSubmit={verify} className="mt-6">
               <h1 className="h-display text-[32px] text-primary">Enter your code</h1>
               <p className="mt-1 text-[14px] text-ink-soft">We sent a 6-digit code to <b>{id}</b>.</p>
-              <div className="mt-6 flex justify-between gap-2">
+              <div className="mt-6 flex justify-between gap-2" data-error-group="Enter the 6-digit code we sent you.">
                 {digits.map((d, i) => (
                   <input key={i} aria-label={`Digit ${i + 1}`} inputMode="numeric" autoComplete={i === 0 ? "one-time-code" : "off"} value={d} required={apiEnabled} className="field h-14 w-full px-0 text-center text-[20px] font-semibold"
                     onChange={(e) => setDigit(i, e.target.value, e.currentTarget)}

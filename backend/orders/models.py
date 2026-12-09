@@ -44,8 +44,8 @@ class Order(models.Model):
     address = models.CharField(max_length=240)
     delivery_date = models.DateField()
     delivery_slot = models.CharField(max_length=40)
-    card_face = models.CharField(max_length=20, choices=[
-        ("signature", "Signature"), ("framed", "Framed"), ("pattern", "Logo pattern"),
+    card_face = models.CharField(max_length=20, help_text="Card cover; the message is printed inside.", choices=[
+        ("signature", "Signature"), ("pattern", "Logo pattern"),
         ("pattern-light", "Light pattern"), ("petal", "Petal"), ("roses", "Roses"), ("none", "No card"),
     ], default="signature")
     card_message = models.CharField(max_length=240, blank=True)

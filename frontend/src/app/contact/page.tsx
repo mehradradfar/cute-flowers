@@ -16,26 +16,28 @@ export default function ContactPage() {
   ];
   return (
     <>
-      <PageHeader eyebrow="Contact" title="We'd love to hear from you" intro="Questions about an order, a custom design or an event? Message us on WhatsApp for the fastest reply, or send a note below." />
-      <section className="container-x grid gap-8 pb-24 lg:grid-cols-[1fr_1.3fr]">
-        <ul className="grid gap-3">
-          {items.map(({ icon: I, label, value, href }) => {
-            const inner = (
-              <>
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-container text-primary"><I size={20} strokeWidth={1.6} /></span>
-                <span><span className="block text-[13px] text-ink-soft">{label}</span><span className="block text-[17px] font-semibold">{value}</span></span>
-              </>
-            );
-            return (
-              <li key={label}>
-                {href ? <a href={href} className="flex items-center gap-4 rounded-[24px] bg-surface-low p-5 transition-colors hover:bg-surface-container">{inner}</a> : <div className="flex items-center gap-4 rounded-[24px] bg-surface-low p-5">{inner}</div>}
-              </li>
-            );
-          })}
-        </ul>
+      <PageHeader eyebrow="Contact" title="We'd love to hear from you" intro="Visit the boutique in Meydan, message us on WhatsApp for the fastest reply, or send a note below." />
+      <ShopLocation />
+      <section className="container-x grid items-start gap-8 pb-28 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
+        <div className="lg:sticky lg:top-32">
+          <p className="eyebrow">Get in touch</p>
+          <h2 className="h-display mt-2 text-[clamp(34px,4vw,52px)] text-primary">Talk to a florist</h2>
+          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-soft">For orders, custom designs, events and corporate gifting. We usually reply within a few hours.</p>
+          <ul className="mt-7 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+            {items.map(({ icon: I, label, value, href }) => {
+              const inner = (
+                <>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-container text-primary"><I size={19} strokeWidth={1.6} /></span>
+                  <span className="min-w-0"><span className="block text-[12px] text-ink-soft">{label}</span><span className="block text-[15px] font-semibold leading-snug">{value}</span></span>
+                </>
+              );
+              const cls = "flex items-center gap-3.5 rounded-[20px] bg-surface-low px-4 py-3.5";
+              return <li key={label}>{href ? <a href={href} className={`${cls} transition-colors hover:bg-surface-container`}>{inner}</a> : <div className={cls}>{inner}</div>}</li>;
+            })}
+          </ul>
+        </div>
         <ContactForm />
       </section>
-      <ShopLocation />
     </>
   );
 }

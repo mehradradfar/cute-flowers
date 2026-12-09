@@ -33,17 +33,9 @@ function MapArt() {
 export function ShopLocation() {
   const { shop } = useCatalog();
   return (
-    <section id="visit" className="container-x scroll-mt-28 pb-28">
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="flex items-end justify-between gap-6">
-        <div>
-          <p className="eyebrow">Visit us</p>
-          <h2 className="h-display mt-2 text-[clamp(38px,5vw,68px)] text-primary">Come by the boutique</h2>
-        </div>
-        <a href={directions} target="_blank" rel="noreferrer" className="btn btn-primary hidden sm:inline-flex"><Navigation size={16} /> Get directions</a>
-      </motion.div>
-
-      <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_1fr]">
-        <motion.figure initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="relative min-h-[360px] overflow-hidden rounded-[36px] lg:min-h-[520px]">
+    <section id="visit" className="container-x scroll-mt-28 pb-16">
+      <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+        <motion.figure initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="relative min-h-[360px] overflow-hidden rounded-[36px] lg:min-h-[460px]">
           <Image src="/images/boutique.jpg" alt="Inside the Cute Flowers boutique in Azizi Riviera 8, Meydan" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
           <figcaption className="glass-dark absolute bottom-5 left-5 right-5 flex items-center gap-4 rounded-[24px] p-4 sm:right-auto sm:max-w-sm">
@@ -52,7 +44,7 @@ export function ShopLocation() {
           </figcaption>
         </motion.figure>
 
-        <motion.div initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: "-80px" }} transition={{ delay: 0.1, duration: 1, ease: [0.22, 1, 0.36, 1] }} className="relative min-h-[360px] overflow-hidden rounded-[36px] bg-surface-low lg:min-h-[520px]">
+        <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1, duration: 1, ease: [0.22, 1, 0.36, 1] }} className="relative min-h-[360px] overflow-hidden rounded-[36px] bg-surface-low lg:min-h-[460px]">
           <MapArt />
           {liveMap && <iframe title="Map to Cute Flowers" src={embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 h-full w-full border-0 grayscale-[35%] sepia-[15%]" />}
           <div className="pointer-events-none absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-full">

@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { Banknote, CalendarDays, Check, Clock3, CreditCard, MapPin, Printer, User } from "lucide-react";
 import { formatAED } from "@/lib/data";
 import { Logo } from "@/components/Logo";
-import { CardFace, cardFaces, type CardFaceId } from "@/components/CardFace";
+import { CardPair, cardFaces, type CardFaceId } from "@/components/CardFace";
 
 export type Receipt = {
   number: string;
@@ -118,7 +118,7 @@ export function OrderReceipt({ r }: { r: Receipt }) {
               <span className="absolute inset-x-6 top-1/2 border-t-2 border-dashed border-primary/15" />
             </div>
 
-            <div className="grid gap-6 px-7 pb-8 pt-3 sm:grid-cols-[1fr_120px] sm:px-9">
+            <div className="grid gap-6 px-7 pb-8 pt-3 sm:grid-cols-[1fr_130px] sm:px-9">
               <ul className="space-y-3 text-[14px]">
                 <li className="flex gap-3"><User size={17} className="mt-0.5 shrink-0 text-primary" /><span><b className="font-semibold">{r.recipient}</b>{r.recipientPhone && <span className="text-ink-soft"> · {r.recipientPhone}</span>}</span></li>
                 <li className="flex gap-3"><MapPin size={17} className="mt-0.5 shrink-0 text-primary" /><span>{r.address}, {r.area}</span></li>
@@ -126,9 +126,9 @@ export function OrderReceipt({ r }: { r: Receipt }) {
                 <li className="flex gap-3"><Clock3 size={17} className="mt-0.5 shrink-0 text-primary" /><span>{r.slot}</span></li>
               </ul>
               {r.cardFace !== "none" && (
-                <div className="w-[120px]">
-                  <CardFace face={r.cardFace} message={r.cardMessage || undefined} className="w-[120px]" />
-                  <p className="mt-2 text-center text-[12px] text-ink-soft">{face?.label} card</p>
+                <div className="w-[120px] pl-3">
+                  <CardPair face={r.cardFace} message={r.cardMessage || undefined} />
+                  <p className="mt-2 text-center text-[12px] text-ink-soft">{face?.label} cover</p>
                 </div>
               )}
             </div>

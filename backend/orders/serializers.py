@@ -27,7 +27,7 @@ class OrderIn(serializers.Serializer):
     address = serializers.CharField(max_length=240)
     delivery_date = serializers.DateField()
     delivery_slot = serializers.CharField(max_length=40)
-    card_face = serializers.ChoiceField(choices=["signature", "framed", "pattern", "pattern-light", "petal", "roses", "none"], default="signature")
+    card_face = serializers.ChoiceField(choices=["signature", "pattern", "pattern-light", "petal", "roses", "none"], default="signature")
     card_message = serializers.CharField(max_length=240, required=False, allow_blank=True, default="")
     payment_method = serializers.ChoiceField(choices=Order.Payment.choices)
     items = OrderLineIn(many=True, allow_empty=False)

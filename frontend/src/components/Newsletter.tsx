@@ -8,6 +8,8 @@ export function Newsletter() {
   const [done, setDone] = useState(false);
   return (
     <form
+      data-error-group="Enter your email to subscribe."
+      data-error-tone="light"
       className="mt-8 flex max-w-sm items-center gap-2 rounded-full border border-white/20 bg-white/10 p-1.5 pl-5 backdrop-blur-xl"
       onSubmit={async (e) => {
         e.preventDefault();
