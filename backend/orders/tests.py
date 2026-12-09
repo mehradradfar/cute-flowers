@@ -53,6 +53,7 @@ class OrderFlowTests(TestCase):
         self.assertEqual(body["delivery_fee"], 0)
         self.assertEqual(body["total"], 1078)
         self.assertEqual(body["payment_status"], "on_delivery")
+        self.assertEqual(body["card_face"], "signature")
         self.assertTrue(body["number"].startswith("CF-"))
         self.assertEqual(len(mail.outbox), 1)
 
@@ -62,13 +63,19 @@ class OrderFlowTests(TestCase):
         self.assertEqual(r.json()["payment_status"], "pending")
 
     def test_custom_bouquet(self):
-        item = {"custom": {"budget": "b2", "florist": False, "palette": "blush", "flowers": ["Peonies", "Nope"], "occasion": "birthday", "notes": "No lilies"}}
+        item = {"custom": {"budget": "b2", "mode": "flowers", "palette": "blush", "flowers": ["Peonies", "Nope"], "occasion": "birthday", "notes": "No lilies"}}
         r = self.api.post("/api/orders", self.payload(items=[item]), format="json")
         self.assertEqual(r.status_code, 201, r.content)
         line = r.json()["items"][0]
         self.assertEqual(line["unit_price"], 400)
         self.assertEqual(line["custom"]["flowers"], ["Peonies"])
+        self.assertIsNone(line["custom"]["palette"])  # only one way of choosing is kept
         self.assertEqual(line["note"], "No lilies")
+        pal = {"custom": {"budget": "b1", "mode": "palette", "palette": "blush", "flowers": ["Roses"]}}
+        line = self.api.post("/api/orders", self.payload(items=[pal]), format="json").json()["items"][0]
+        self.assertEqual((line["custom"]["palette"], line["custom"]["flowers"], line["size_label"]), ("Blush", [], "AED 250 – 400 · Blush palette"))
+        empty = {"custom": {"budget": "b1", "mode": "flowers", "flowers": []}}
+        self.assertEqual(self.api.post("/api/orders", self.payload(items=[empty]), format="json").status_code, 400)
 
     def test_rejects_bad_input(self):
         cases = [
@@ -78,6 +85,7 @@ class OrderFlowTests(TestCase):
             {"delivery_slot": "midnight"},
             {"delivery_date": (timezone.localdate() - timedelta(days=1)).isoformat()},
             {"items": []},
+            {"card_face": "glitter"},
         ]
         for over in cases:
             r = self.api.post("/api/orders", self.payload(**over), format="json")

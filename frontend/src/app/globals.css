@@ -40,7 +40,7 @@
 :root {
   color-scheme: light;
   --glass-fill: rgb(255 255 255 / 0.55);
-  --glass-fill-strong: rgb(255 252 251 / 0.78);
+  --glass-fill-strong: rgb(255 252 251 / 0.9);
   --glass-tint: rgb(255 245 245 / 0.18);
   --glass-dark: rgb(56 0 2 / 0.38);
   --glass-stroke: rgb(255 255 255 / 0.6);
@@ -81,9 +81,9 @@ html.lenis body {
 @layer components {
   /* Liquid glass — light. Use over imagery, video or coloured fields. */
   .glass {
-    background: linear-gradient(135deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.38));
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    background: linear-gradient(135deg, rgb(255 252 251 / 0.9), rgb(255 252 251 / 0.8));
+    backdrop-filter: blur(36px) saturate(160%);
+    -webkit-backdrop-filter: blur(36px) saturate(160%);
     border: 1px solid var(--glass-stroke);
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
@@ -92,8 +92,8 @@ html.lenis body {
   }
   .glass-strong {
     background: var(--glass-fill-strong);
-    backdrop-filter: blur(40px) saturate(180%);
-    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    backdrop-filter: blur(48px) saturate(160%);
+    -webkit-backdrop-filter: blur(48px) saturate(160%);
     border: 1px solid rgb(255 255 255 / 0.7);
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
@@ -101,9 +101,9 @@ html.lenis body {
   }
   /* Liquid glass — dark tint, for text over bright imagery. */
   .glass-dark {
-    background: linear-gradient(135deg, rgb(56 0 2 / 0.42), rgb(56 0 2 / 0.22));
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    background: linear-gradient(135deg, rgb(56 0 2 / 0.58), rgb(56 0 2 / 0.42));
+    backdrop-filter: blur(36px) saturate(150%);
+    -webkit-backdrop-filter: blur(36px) saturate(150%);
     border: 1px solid rgb(255 255 255 / 0.28);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.35),
@@ -111,11 +111,14 @@ html.lenis body {
     color: white;
   }
   .glass-clear {
-    background: rgb(255 255 255 / 0.14);
-    backdrop-filter: blur(14px) saturate(170%);
-    -webkit-backdrop-filter: blur(14px) saturate(170%);
-    border: 1px solid rgb(255 255 255 / 0.35);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+    /* frosted, tinted enough that white text stays readable over the video */
+    background: linear-gradient(135deg, rgb(56 0 2 / 0.36), rgb(56 0 2 / 0.24));
+    backdrop-filter: blur(32px) saturate(150%);
+    -webkit-backdrop-filter: blur(32px) saturate(150%);
+    border: 1px solid rgb(255 255 255 / 0.28);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.32),
+      0 8px 32px rgb(0 0 0 / 0.16);
   }
 
   .btn {

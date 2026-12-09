@@ -37,11 +37,19 @@ def _price_custom_line(line):
     budget = CustomBudget.objects.filter(code=c.get("budget"), is_active=True).first()
     if not budget:
         raise ValidationError({"items": "Choose a budget for the custom bouquet"})
-    florist = bool(c.get("florist"))
-    palette = None if florist else Palette.objects.filter(slug=c.get("palette")).first()
-    flowers = [] if florist else list(FlowerType.objects.filter(name__in=c.get("flowers") or []).values_list("name", flat=True))
+    # One way of choosing: florist's choice, a colour palette, or flower types.
+    mode = c.get("mode") or ("florist" if c.get("florist") else "palette" if c.get("palette") else "flowers")
+    if mode not in ("florist", "palette", "flowers"):
+        raise ValidationError({"items": "Unknown custom bouquet option"})
+    palette = Palette.objects.filter(slug=c.get("palette")).first() if mode == "palette" else None
+    flowers = list(FlowerType.objects.filter(name__in=c.get("flowers") or []).values_list("name", flat=True)) if mode == "flowers" else []
+    if mode == "palette" and not palette:
+        raise ValidationError({"items": "Choose a colour palette for the custom bouquet"})
+    if mode == "flowers" and not flowers:
+        raise ValidationError({"items": "Choose at least one flower for the custom bouquet"})
+    florist = mode == "florist"
     occasion = Occasion.objects.filter(slug=c.get("occasion")).first()
-    detail = "Florist's choice" if florist else f"{palette.label if palette else 'Any palette'} · {', '.join(flowers) or 'Any flowers'}"
+    detail = "Florist's choice" if florist else f"{palette.label} palette" if palette else ", ".join(flowers)
     return OrderItem(
         name="Custom bouquet",
         size_label=f"{budget.label} · {detail}",
@@ -49,6 +57,7 @@ def _price_custom_line(line):
         note=(c.get("notes") or line.get("note") or "")[:240],
         custom={
             "budget": budget.label,
+            "mode": mode,
             "florist": florist,
             "palette": palette.label if palette else None,
             "flowers": flowers,
@@ -91,7 +100,8 @@ def place_order(data, user=None) -> Order:
     order = Order.objects.create(
         user=user if user and user.is_authenticated else None,
         **{k: data[k] for k in ["sender_name", "sender_phone", "email", "recipient_name", "recipient_phone", "area", "address", "delivery_date", "delivery_slot", "payment_method"]},
-        card_message=data.get("card_message", ""),
+        card_face=data.get("card_face", "signature"),
+        card_message="" if data.get("card_face") == "none" else data.get("card_message", ""),
         payment_status=Order.PaymentStatus.ON_DELIVERY if method == Order.Payment.COD else Order.PaymentStatus.PENDING,
         subtotal=subtotal,
         delivery_fee=fee,

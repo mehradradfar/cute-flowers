@@ -26,7 +26,7 @@ export function CustomTeaser() {
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/75">
-              Choose a budget, pick a colour palette and the flowers you love, or simply leave it to our florist. We&apos;ll design something one of a kind.
+              Choose a budget, then pick a colour palette, pick the flowers you love, or simply leave it to our florist. We&apos;ll design something one of a kind.
             </p>
           </Reveal>
           <Reveal delay={0.3}>

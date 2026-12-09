@@ -39,7 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <CartProvider>
           <SmoothScroll />
           <Nav />
-          <main className="flex-1">{children}</main>
+          <main className="flex min-h-[100svh] flex-1 flex-col [&>*:last-child]:flex-1">{children}</main>
           <Footer />
           <CartDrawer />
         </CartProvider>

@@ -27,6 +27,7 @@ class OrderIn(serializers.Serializer):
     address = serializers.CharField(max_length=240)
     delivery_date = serializers.DateField()
     delivery_slot = serializers.CharField(max_length=40)
+    card_face = serializers.ChoiceField(choices=["signature", "framed", "pattern", "pattern-light", "petal", "roses", "none"], default="signature")
     card_message = serializers.CharField(max_length=240, required=False, allow_blank=True, default="")
     payment_method = serializers.ChoiceField(choices=Order.Payment.choices)
     items = OrderLineIn(many=True, allow_empty=False)
@@ -55,7 +56,7 @@ class OrderOut(serializers.ModelSerializer):
     class Meta:
         model = Order
         fields = ["number", "created", "status", "status_label", "payment_method", "payment_status", "payment_status_label",
-                  "recipient_name", "area", "address", "delivery_date", "delivery_slot", "card_message",
+                  "recipient_name", "area", "address", "delivery_date", "delivery_slot", "card_face", "card_message",
                   "subtotal", "delivery_fee", "total", "items", "image"]
 
     def get_image(self, obj):

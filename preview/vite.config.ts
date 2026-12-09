@@ -7,6 +7,8 @@ const fe = path.resolve(__dirname, "../frontend");
 
 export default defineConfig({
   base: "./",
+  // the artifact viewer blocks outside frames, so the preview shows the drawn map instead of Google Maps
+  define: { "process.env.NEXT_PUBLIC_PREVIEW": JSON.stringify("1") },
   publicDir: path.join(fe, "public"),
   plugins: [
     {

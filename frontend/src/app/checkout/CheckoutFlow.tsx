@@ -4,8 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import { CardFace, cardFaces, type CardFaceId } from "@/components/CardFace";
+import { OrderReceipt, type Receipt } from "./OrderReceipt";
 import { formatAED } from "@/lib/data";
 import { useCatalog } from "@/lib/catalog-context";
 import { api, apiEnabled, ApiError } from "@/lib/api";
@@ -21,27 +23,42 @@ export function CheckoutFlow() {
   const { lines, subtotal, delivery, total, clear } = useCart();
   const { deliveryAreas: emirates, deliverySlots } = useCatalog();
   const [step, setStep] = useState(0);
-  const [done, setDone] = useState<{ number: string; payment: string; total: number } | null>(null);
+  const [done, setDone] = useState<Receipt | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const today = useMemo(() => localISO(new Date()), []);
-  const [form, setForm] = useState({ senderName: "", senderPhone: "", email: "", name: "", phone: "", area: emirates[0] ?? "", address: "", date: today, slot: deliverySlots[1] ?? deliverySlots[0] ?? "", card: "", pay: "card" });
+  const [form, setForm] = useState({ senderName: "", senderPhone: "", email: "", name: "", phone: "", area: emirates[0] ?? "", address: "", date: today, slot: deliverySlots[1] ?? deliverySlots[0] ?? "", card: "", cardFace: "signature" as CardFaceId, pay: "card" });
   const up = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const receipt = (number: string, payment: string, server?: { subtotal: number; delivery_fee: number; total: number; items: { line_total: number; size_label: string; add_ons: string[] }[] }): Receipt => ({
+    number, payment, placedAt: new Date().toISOString(), method: form.pay,
+    sender: form.senderName, email: form.email, recipient: form.name, recipientPhone: form.phone,
+    area: form.area, address: form.address, date: form.date, slot: form.slot,
+    cardFace: form.cardFace, cardMessage: form.cardFace === "none" ? "" : form.card,
+    items: lines.map((l, i) => ({
+      name: l.name, qty: l.qty, image: l.image,
+      detail: server?.items[i]?.size_label ?? l.sizeLabel,
+      extras: server?.items[i]?.add_ons ?? l.addOns,
+      lineTotal: server?.items[i]?.line_total ?? l.unitPrice * l.qty,
+    })),
+    subtotal: server?.subtotal ?? subtotal, delivery: server?.delivery_fee ?? delivery, total: server?.total ?? total,
+  });
 
   const place = async () => {
     if (!apiEnabled) {
-      setDone({ number: "CF-" + Math.floor(100000 + Math.random() * 899999), payment: "preview", total });
+      setDone(receipt("CF-" + Math.floor(100000 + Math.random() * 899999), "preview"));
       clear();
+      window.scrollTo(0, 0);
       return;
     }
     setBusy(true);
     setError(null);
     try {
-      const order = await api<{ number: string; payment_status: string; total: number }>("orders", {
+      const order = await api<{ number: string; payment_status: string; subtotal: number; delivery_fee: number; total: number; items: { line_total: number; size_label: string; add_ons: string[] }[] }>("orders", {
         body: {
           sender_name: form.senderName, sender_phone: form.senderPhone, email: form.email,
           recipient_name: form.name, recipient_phone: form.phone, area: form.area, address: form.address,
-          delivery_date: form.date, delivery_slot: form.slot, card_message: form.card, payment_method: form.pay,
+          delivery_date: form.date, delivery_slot: form.slot, card_face: form.cardFace, card_message: form.cardFace === "none" ? "" : form.card, payment_method: form.pay,
           items: lines.map((l) =>
             l.customSpec
               ? { custom: l.customSpec, qty: l.qty }
@@ -49,8 +66,9 @@ export function CheckoutFlow() {
           ),
         },
       });
-      setDone({ number: order.number, payment: order.payment_status, total: order.total });
+      setDone(receipt(order.number, order.payment_status, order));
       clear();
+      window.scrollTo(0, 0);
     } catch (err) {
       const f = err instanceof ApiError ? err.fields : {};
       if (f.area || f.delivery_date || f.delivery_slot || f.address) setStep(1);
@@ -67,23 +85,7 @@ export function CheckoutFlow() {
     else void place();
   };
 
-  if (done)
-    return (
-      <section className="container-x flex min-h-[80vh] flex-col items-center justify-center pt-32 pb-20 text-center">
-        <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 200, damping: 16 }} className="flex h-24 w-24 items-center justify-center rounded-full bg-primary text-white shadow-[0_20px_60px_-15px_rgba(56,0,2,0.6)]">
-          <Check size={42} />
-        </motion.div>
-        <h1 className="h-display mt-8 text-[clamp(44px,6vw,80px)] text-primary">Thank you</h1>
-        <p className="mt-3 max-w-md text-[17px] text-ink-soft">Your order <b className="text-primary">{done.number}</b> is confirmed. We&apos;ve emailed your receipt and we&apos;ll send updates on WhatsApp as our florists prepare it.</p>
-        {done.payment === "preview" && <p className="mt-2 text-[13px] text-ink-soft">This is a design preview, so no order was sent and no payment was taken.</p>}
-        {done.payment === "pending" && <p className="mt-2 max-w-md text-[14px] text-ink-soft">We&apos;ll send you a secure payment link for {formatAED(done.total)} shortly.</p>}
-        {done.payment === "on_delivery" && <p className="mt-2 text-[14px] text-ink-soft">Please have {formatAED(done.total)} ready for the driver.</p>}
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href={`/track-order?id=${done.number}`} className="btn btn-primary">Track this order</Link>
-          <Link href="/shop" className="btn btn-ghost">Keep browsing</Link>
-        </div>
-      </section>
-    );
+  if (done) return <OrderReceipt r={done} />;
 
   return (
     <section className="container-x pb-28 pt-32 sm:pt-40">
@@ -130,7 +132,28 @@ export function CheckoutFlow() {
                       ))}
                     </div>
                   </div>
-                  <div className="sm:col-span-2"><label className="label" htmlFor="cm">Card message (optional)</label><textarea id="cm" className="field" maxLength={240} value={form.card} onChange={up("card")} /></div>
+                  <div className="sm:col-span-2">
+                    <h3 className="h-display mt-4 text-[24px] text-primary">Choose their card</h3>
+                    <p className="mt-1 text-[14px] text-ink-soft">Every bouquet comes with a printed card. Pick a design and write your message.</p>
+                    <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-7" role="radiogroup" aria-label="Card design">
+                      {cardFaces.map((f) => (
+                        <button type="button" key={f.id} role="radio" aria-checked={form.cardFace === f.id} onClick={() => setForm((x) => ({ ...x, cardFace: f.id }))} className="group flex flex-col self-start text-center">
+                          <span className={`block rounded-[14px] p-1 transition-all ${form.cardFace === f.id ? "bg-primary/10 ring-2 ring-primary" : "ring-1 ring-transparent group-hover:ring-primary/20"}`}><CardFace face={f.id} /></span>
+                          <span className={`mt-1.5 block text-[12px] font-medium ${form.cardFace === f.id ? "text-primary" : "text-ink-soft"}`}>{f.label}</span>
+                        </button>
+                      ))}
+                      <button type="button" role="radio" aria-checked={form.cardFace === "none"} onClick={() => setForm((x) => ({ ...x, cardFace: "none" }))} className="group flex flex-col self-start p-1 text-center">
+                        <span className={`flex aspect-[5/7] items-center justify-center rounded-[14px] border border-dashed text-[12px] font-medium transition-all ${form.cardFace === "none" ? "border-primary bg-primary/10 text-primary" : "border-primary/25 text-ink-soft group-hover:border-primary/50"}`}>No card</span>
+                        <span className="mt-1.5 block text-[12px] font-medium text-transparent">.</span>
+                      </button>
+                    </div>
+                  </div>
+                  {form.cardFace !== "none" && (
+                    <div className="grid items-start gap-5 sm:col-span-2 sm:grid-cols-[1fr_170px]">
+                      <div><label className="label" htmlFor="cm">Your message (optional)</label><textarea id="cm" className="field min-h-36" maxLength={240} value={form.card} onChange={up("card")} placeholder="Happy birthday, with love…" /><p className="mt-1 text-right text-[12px] text-ink-soft">{form.card.length}/240</p></div>
+                      <div aria-hidden className="max-w-[200px]"><p className="label">Preview</p><CardFace face={form.cardFace} message={form.card || " "} /></div>
+                    </div>
+                  )}
                 </>
               )}
               {step === 2 && (

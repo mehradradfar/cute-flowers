@@ -47,7 +47,7 @@ class OrderAdmin(admin.ModelAdmin):
     fieldsets = [
         ("Order", {"fields": ["number", "created", "status", "payment_method", "payment_status", "subtotal", "delivery_fee", "total", "user"]}),
         ("From", {"fields": ["sender_name", "sender_phone", "email"]}),
-        ("Delivery", {"fields": ["recipient_name", "recipient_phone", "area", "address", "delivery_date", "delivery_slot", "card_message"]}),
+        ("Delivery", {"fields": ["recipient_name", "recipient_phone", "area", "address", "delivery_date", "delivery_slot", "card_face", "card_message"]}),
         ("Team", {"fields": ["internal_notes"]}),
     ]
 

@@ -50,4 +50,4 @@ export async function api<T = unknown>(path: string, init: { method?: string; bo
 }
 
 /** Cart lines → the order API's item format. */
-export type CustomSpec = { budget: string; florist: boolean; palette: string | null; flowers: string[]; occasion: string; notes: string };
+export type CustomSpec = { budget: string; mode?: "florist" | "palette" | "flowers"; florist: boolean; palette: string | null; flowers: string[]; occasion: string; notes: string };

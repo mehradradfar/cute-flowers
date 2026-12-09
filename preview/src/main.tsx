@@ -63,10 +63,10 @@ function App() {
     <CartProvider>
       <SmoothScroll />
       <Nav />
-      <main className="flex-1">
+      <main className="flex min-h-[100svh] flex-1 flex-col [&>*:last-child]:flex-1">
         <Boundary k={path}>
           <Suspense>
-            <div key={path + "?" + query}><Page /></div>
+            <div key={path + "?" + query} className="flex flex-col [&>*:last-child]:flex-1"><Page /></div>
           </Suspense>
         </Boundary>
       </main>
