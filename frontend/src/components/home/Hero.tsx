@@ -27,7 +27,6 @@ export function Hero() {
           <motion.video
             style={{ scale: videoScale }}
             className="absolute inset-0 h-full w-full object-cover"
-            src={hero.video || "/video/hero.mp4"}
             poster={hero.poster || "/images/hero-poster.jpg"}
             autoPlay
             muted
@@ -35,7 +34,16 @@ export function Hero() {
             playsInline
             preload="auto"
             aria-hidden
-          />
+          >
+            {hero.video ? (
+              <source src={hero.video} type="video/mp4" />
+            ) : (
+              <>
+                <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+                <source src="/video/hero.mp4" type="video/mp4" />
+              </>
+            )}
+          </motion.video>
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a0001]/55 via-[#380002]/25 to-[#1a0001]/75" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(26,0,1,0.55)_100%)]" />
 
