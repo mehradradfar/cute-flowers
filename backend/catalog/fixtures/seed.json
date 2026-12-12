@@ -82,7 +82,7 @@
    "name": "Rouge & Blush Box",
    "tagline": "Red and pale pink roses in a cream hat box",
    "description": "Ruffled red and pale pink roses in our cream hat box, finished with a sheer ribbon.",
-   "image": "/images/products/rouge-and-blush-box-detail.jpg",
+   "image": "/images/products/rouge-and-blush-box.jpg",
    "price": 520,
    "sizes": [
     {
@@ -112,7 +112,17 @@
     "Roses"
    ],
    "palette": "burgundy",
-   "type": "Box"
+   "type": "Box",
+   "gallery": [
+    {
+     "src": "/images/products/rouge-and-blush-box.jpg",
+     "alt": "Rouge & Blush Box, full view"
+    },
+    {
+     "src": "/images/products/rouge-and-blush-box-detail.jpg",
+     "alt": "Red and pale pink roses up close"
+    }
+   ]
   },
   {
    "slug": "peach-blush-bouquet",
@@ -399,6 +409,44 @@
    "type": "Box"
   },
   {
+   "slug": "the-hundred",
+   "name": "The Hundred",
+   "tagline": "A hundred red roses in a basket dome",
+   "description": "One hundred red roses in a perfect dome, set in our white basket with a satin bow. The grandest way to say it.",
+   "image": "/images/products/the-hundred.jpg",
+   "price": 790,
+   "sizes": [
+    {
+     "id": "fifty",
+     "label": "50 roses",
+     "stems": "50 stems",
+     "price": 790
+    },
+    {
+     "id": "hundred",
+     "label": "100 roses",
+     "stems": "100 stems",
+     "price": 1450
+    },
+    {
+     "id": "two-hundred",
+     "label": "200 roses",
+     "stems": "200 stems",
+     "price": 2700
+    }
+   ],
+   "occasions": [
+    "love",
+    "congrats"
+   ],
+   "flowers": [
+    "Roses"
+   ],
+   "palette": "burgundy",
+   "type": "Basket",
+   "badge": "Bestseller"
+  },
+  {
    "slug": "emerald-whisper-hatbox",
    "name": "Emerald Whisper Hatbox",
    "tagline": "Green sunflowers, white roses and hydrangea",
@@ -555,6 +603,507 @@
    ],
    "palette": "blush",
    "type": "Box"
+  },
+  {
+   "slug": "noir-hatbox",
+   "name": "Noir Hatbox",
+   "tagline": "Red and pink roses in a black hat box",
+   "description": "Red and pink roses with wax flower in our black hat box, tied with a printed satin ribbon. Dramatic and romantic.",
+   "image": "/images/products/noir-hatbox.jpg",
+   "price": 580,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 580
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 840
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1160
+    }
+   ],
+   "occasions": [
+    "love",
+    "birthday"
+   ],
+   "flowers": [
+    "Roses"
+   ],
+   "palette": "burgundy",
+   "type": "Box"
+  },
+  {
+   "slug": "azure-hydrangea-box",
+   "name": "Azure Hydrangea Box",
+   "tagline": "Blue hydrangea and white roses in a pearl box",
+   "description": "Clouds of blue hydrangea beside creamy white roses in a pearl box with a satin bow. Cool, calm and generous.",
+   "image": "/images/products/azure-hydrangea-box.jpg",
+   "price": 540,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 540
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 785
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1080
+    }
+   ],
+   "occasions": [
+    "thank-you",
+    "new-baby",
+    "congrats"
+   ],
+   "flowers": [
+    "Hydrangea",
+    "Roses"
+   ],
+   "palette": "ivory",
+   "type": "Box"
+  },
+  {
+   "slug": "something-blue",
+   "name": "Something Blue",
+   "tagline": "Delphinium, blue chrysanthemum and white roses",
+   "description": "Delphinium, blue chrysanthemum and white roses in a sky-blue box, finished with a curl of steel grass. Made for weddings and new beginnings.",
+   "image": "/images/products/something-blue.jpg",
+   "price": 560,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 560
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 810
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1120
+    }
+   ],
+   "occasions": [
+    "wedding",
+    "new-baby",
+    "congrats"
+   ],
+   "flowers": [
+    "Delphinium",
+    "Chrysanthemum",
+    "Roses"
+   ],
+   "palette": "ivory",
+   "type": "Box"
+  },
+  {
+   "slug": "white-orchid-noir",
+   "name": "White Orchid Noir",
+   "tagline": "White orchids and roses in a black vase",
+   "description": "White phalaenopsis orchids and white roses rising from a black vase, tied with a black satin ribbon. Quiet luxury.",
+   "image": "/images/products/white-orchid-noir.jpg",
+   "price": 750,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 750
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 1090
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1500
+    }
+   ],
+   "occasions": [
+    "congrats",
+    "thank-you",
+    "sympathy"
+   ],
+   "flowers": [
+    "Orchids",
+    "Roses"
+   ],
+   "palette": "ivory",
+   "type": "Vase",
+   "badge": "Signature"
+  },
+  {
+   "slug": "midnight-red",
+   "name": "Midnight Red",
+   "tagline": "Red roses in black wrap",
+   "description": "Red roses and baby's breath wrapped in matte black. Bold, simple and always right.",
+   "image": "/images/products/midnight-red.jpg",
+   "price": 450,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 450
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 655
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 900
+    }
+   ],
+   "occasions": [
+    "love",
+    "congrats"
+   ],
+   "flowers": [
+    "Roses",
+    "Baby's breath"
+   ],
+   "palette": "burgundy",
+   "type": "Bouquet"
+  },
+  {
+   "slug": "scarlet-and-gold",
+   "name": "Scarlet & Gold",
+   "tagline": "Red roses, callas and craspedia",
+   "description": "Red roses, yellow calla lilies and golden craspedia in a woven basket with red and gold ribbons. Bright, warm and celebratory.",
+   "image": "/images/products/scarlet-and-gold.jpg",
+   "price": 520,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 520
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 755
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1040
+    }
+   ],
+   "occasions": [
+    "birthday",
+    "congrats"
+   ],
+   "flowers": [
+    "Roses",
+    "Calla lilies"
+   ],
+   "palette": "sunset",
+   "type": "Basket"
+  },
+  {
+   "slug": "pure-orchid",
+   "name": "Pure Orchid",
+   "tagline": "White phalaenopsis and roses",
+   "description": "A tall cascade of white phalaenopsis orchids and white roses in a black vase. A graceful tribute or a statement gift.",
+   "image": "/images/products/pure-orchid.jpg",
+   "price": 850,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 850
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 1235
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1700
+    }
+   ],
+   "occasions": [
+    "sympathy",
+    "congrats",
+    "thank-you"
+   ],
+   "flowers": [
+    "Orchids",
+    "Roses"
+   ],
+   "palette": "ivory",
+   "type": "Vase"
+  },
+  {
+   "slug": "sweet-spray-bouquet",
+   "name": "Sweet Spray Bouquet",
+   "tagline": "Pink spray roses and baby's breath",
+   "description": "Pink spray roses and baby's breath in soft pink wrap. Sweet, light and easy to love.",
+   "image": "/images/products/sweet-spray-bouquet.jpg",
+   "price": 350,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 350
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 510
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 700
+    }
+   ],
+   "occasions": [
+    "birthday",
+    "love",
+    "thank-you"
+   ],
+   "flowers": [
+    "Spray roses",
+    "Baby's breath"
+   ],
+   "palette": "blush",
+   "type": "Bouquet"
+  },
+  {
+   "slug": "lavender-haze",
+   "name": "Lavender Haze",
+   "tagline": "Pink hydrangea, roses and wax flower",
+   "description": "Soft pink hydrangea, roses, wax flower and green accents in a white basket with a satin bow. Dreamy and romantic.",
+   "image": "/images/products/lavender-haze.jpg",
+   "price": 560,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 560
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 810
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1120
+    }
+   ],
+   "occasions": [
+    "birthday",
+    "new-baby",
+    "love"
+   ],
+   "flowers": [
+    "Hydrangea",
+    "Roses"
+   ],
+   "palette": "blush",
+   "type": "Basket"
+  },
+  {
+   "slug": "welcome-little-one",
+   "name": "Welcome Little One",
+   "tagline": "Blue blooms to welcome a baby boy",
+   "description": "Blue chrysanthemum, delphinium and white roses in a baby-blue box with a balloon touch. Made to welcome a new arrival.",
+   "image": "/images/products/welcome-little-one.jpg",
+   "price": 620,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 620
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 900
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1240
+    }
+   ],
+   "occasions": [
+    "new-baby"
+   ],
+   "flowers": [
+    "Chrysanthemum",
+    "Delphinium",
+    "Roses"
+   ],
+   "palette": "ivory",
+   "type": "Box"
+  },
+  {
+   "slug": "signature-red-vase",
+   "name": "Signature Red Vase",
+   "tagline": "A dome of red roses in our black vase",
+   "description": "A dense dome of red spray roses in our black Cute Flowers vase. Our signature statement.",
+   "image": "/images/products/signature-red-vase.jpg",
+   "price": 890,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 890
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 1290
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1780
+    }
+   ],
+   "occasions": [
+    "love",
+    "congrats"
+   ],
+   "flowers": [
+    "Roses",
+    "Spray roses"
+   ],
+   "palette": "burgundy",
+   "type": "Vase",
+   "badge": "Signature"
+  },
+  {
+   "slug": "red-carpet-box",
+   "name": "Red Carpet Box",
+   "tagline": "A long box of red roses",
+   "description": "Row upon row of red roses in a long white box. Made to stop them in their tracks.",
+   "image": "/images/products/red-carpet-box.jpg",
+   "price": 780,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 780
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 1130
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1560
+    }
+   ],
+   "occasions": [
+    "love",
+    "congrats"
+   ],
+   "flowers": [
+    "Roses"
+   ],
+   "palette": "burgundy",
+   "type": "Box"
+  },
+  {
+   "slug": "desert-rose-box",
+   "name": "Desert Rose Box",
+   "tagline": "Dark red roses in our branded box",
+   "description": "Deep red roses gathered in our dark branded box, finished with long satin ribbons. Luxury you can carry.",
+   "image": "/images/products/desert-rose-box.jpg",
+   "price": 690,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 690
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 1000
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1380
+    }
+   ],
+   "occasions": [
+    "love",
+    "congrats"
+   ],
+   "flowers": [
+    "Roses"
+   ],
+   "palette": "burgundy",
+   "type": "Box",
+   "badge": "New"
   }
  ],
  "occasions": [
