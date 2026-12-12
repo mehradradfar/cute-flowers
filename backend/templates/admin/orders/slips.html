@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Delivery slips · Cute Flowers</title>
+<style>
+  @page { size: A5; margin: 12mm; }
+  body { font-family: Montserrat, Helvetica, Arial, sans-serif; color: #1f0a0b; margin: 0; }
+  .bar { position: sticky; top: 0; background: #380002; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .bar button { background: #fff; color: #380002; border: 0; border-radius: 999px; padding: 8px 18px; font-weight: 600; cursor: pointer; }
+  .slip { page-break-after: always; padding: 24px; max-width: 560px; margin: 0 auto; }
+  .slip:last-child { page-break-after: auto; }
+  h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 30px; color: #380002; margin: 0; }
+  .meta { color: #5c4a4b; font-size: 13px; margin-top: 4px; }
+  .box { border: 1px solid #e8dede; border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+  .box h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #7a3b42; margin: 0 0 6px; }
+  .big { font-size: 18px; font-weight: 600; }
+  ul { margin: 0; padding-left: 18px; }
+  .card { border: 1.5px dashed #380002; border-radius: 14px; padding: 22px; margin-top: 14px; text-align: center; font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; line-height: 1.35; min-height: 120px; display: flex; align-items: center; justify-content: center; }
+  @media print { .bar { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><span>{{ orders|length }} slip{{ orders|length|pluralize }}</span><button onclick="window.print()">Print</button></div>
+{% for o in orders %}
+<section class="slip">
+  <h1>{{ o.number }}</h1>
+  <p class="meta">{{ o.delivery_date|date:"l j F" }} · {{ o.delivery_slot }} · {{ o.get_payment_status_display }}{% if o.payment_method == "cod" %} · collect AED {{ o.total }}{% endif %}</p>
+  <div class="box"><h2>Deliver to</h2><p class="big">{{ o.recipient_name }} · {{ o.recipient_phone }}</p><p>{{ o.address }}, {{ o.area }}</p></div>
+  <div class="box"><h2>Make</h2><ul>{% for i in o.items.all %}<li>{{ i.qty }} × {{ i.name }}{% if i.size_label %} ({{ i.size_label }}){% endif %}{% if i.add_ons %} + {{ i.add_ons|join:", " }}{% endif %}</li>{% endfor %}</ul>{% if o.internal_notes %}<p class="meta">Note: {{ o.internal_notes }}</p>{% endif %}</div>
+  {% if o.card_face != "none" %}<div class="box"><h2>Card · {{ o.get_card_face_display }}</h2></div><div class="card">{{ o.card_message|default:"(no message)"|linebreaksbr }}</div>{% endif %}
+  <p class="meta">From {{ o.sender_name }} · {{ o.sender_phone }}</p>
+</section>
+{% endfor %}
+</body>
+</html>

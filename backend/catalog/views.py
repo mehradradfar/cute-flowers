@@ -3,11 +3,12 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from .models import AddOn, CustomBudget, DeliveryArea, DeliverySlot, FlowerType, Occasion, Palette, Product, ShopSettings
+from content.serializers import site_content
 from .serializers import AddOnSerializer, BudgetSerializer, OccasionSerializer, PaletteSerializer, ProductSerializer, ShopSerializer
 
 
 def active_products():
-    return Product.objects.filter(is_active=True).select_related("palette").prefetch_related("sizes", "occasions", "flowers")
+    return Product.objects.filter(is_active=True).select_related("palette").prefetch_related("sizes", "occasions", "flowers", "gallery")
 
 
 @api_view(["GET"])
@@ -24,6 +25,7 @@ def catalog(request):
         "deliverySlots": list(DeliverySlot.objects.filter(is_active=True).values_list("label", flat=True)),
         "deliveryAreas": list(DeliveryArea.objects.filter(is_active=True).values_list("name", flat=True)),
         "budgets": BudgetSerializer(CustomBudget.objects.filter(is_active=True), many=True).data,
+        "content": site_content(request),
     })
 
 

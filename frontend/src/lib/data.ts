@@ -9,6 +9,7 @@ export type Product = {
   tagline: string;
   description: string;
   image: string;
+  gallery?: { src: string; alt: string }[];
   price: number; // from-price (smallest size)
   sizes: Size[];
   occasions: string[];

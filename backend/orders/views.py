@@ -10,6 +10,7 @@ from . import notify
 from .models import Order
 from .serializers import OrderIn, OrderOut, TrackOut
 from .services import place_order
+from payments.service import start_payment
 
 
 @api_view(["POST"])
@@ -20,8 +21,8 @@ def create_order(request):
     order = place_order(data.validated_data, user=request.user)
     notify.order_placed(order)
     out = OrderOut(order, context={"request": request}).data
-    # Card / Apple Pay: the payment provider is connected before launch; until then the order waits as "Awaiting payment".
-    out["payment_url"] = None
+    # Card / Apple Pay go to the provider's hosted page. Without a provider set up, the order waits as "Awaiting payment".
+    out["payment_url"] = start_payment(order)
     return Response(out, status=status.HTTP_201_CREATED)
 
 

@@ -2,9 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useCatalog } from "@/lib/catalog-context";
 
-const text =
-  "We believe flowers are a language of their own. Every stem we choose and every ribbon we tie is a way of saying what words cannot.";
 
 function Word({ w, i, n, progress }: { w: string; i: number; n: number; progress: MotionValue<number> }) {
   const start = i / n;
@@ -19,7 +18,7 @@ function Word({ w, i, n, progress }: { w: string; i: number; n: number; progress
 export function Statement() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.45"] });
-  const words = text.split(" ");
+  const words = useCatalog().content.statement.split(" ");
   return (
     <section ref={ref} className="container-x py-[clamp(72px,14vw,200px)]">
       <p className="eyebrow mb-5 sm:mb-8">Our philosophy</p>

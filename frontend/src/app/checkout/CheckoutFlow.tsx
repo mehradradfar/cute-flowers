@@ -54,7 +54,7 @@ export function CheckoutFlow() {
     setBusy(true);
     setError(null);
     try {
-      const order = await api<{ number: string; payment_status: string; subtotal: number; delivery_fee: number; total: number; items: { line_total: number; size_label: string; add_ons: string[] }[] }>("orders", {
+      const order = await api<{ number: string; payment_status: string; payment_url?: string | null; subtotal: number; delivery_fee: number; total: number; items: { line_total: number; size_label: string; add_ons: string[] }[] }>("orders", {
         body: {
           sender_name: form.senderName, sender_phone: form.senderPhone, email: form.email,
           recipient_name: form.name, recipient_phone: form.phone, area: form.area, address: form.address,
@@ -66,8 +66,15 @@ export function CheckoutFlow() {
           ),
         },
       });
-      setDone(receipt(order.number, order.payment_status, order));
+      const r = receipt(order.number, order.payment_status, order);
       clear();
+      if (order.payment_url) {
+        // Card / Apple Pay: keep the receipt for when the customer comes back, then go to the secure payment page.
+        sessionStorage.setItem(`cf-receipt-${order.number}`, JSON.stringify(r));
+        window.location.href = order.payment_url;
+        return;
+      }
+      setDone(r);
       window.scrollTo(0, 0);
     } catch (err) {
       const f = err instanceof ApiError ? err.fields : {};

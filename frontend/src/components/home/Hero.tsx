@@ -5,10 +5,12 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowDown, Sparkles } from "lucide-react";
 import { SplitWords } from "../Reveal";
+import { useCatalog } from "@/lib/catalog-context";
 
 export function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const { hero } = useCatalog().content;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 0.6], [1, reduce ? 1 : 0.88]);
   const radius = useTransform(scrollYProgress, [0, 0.6], [0, 44]);
@@ -25,8 +27,8 @@ export function Hero() {
           <motion.video
             style={{ scale: videoScale }}
             className="absolute inset-0 h-full w-full object-cover"
-            src="/video/hero.mp4"
-            poster="/images/hero-poster.jpg"
+            src={hero.video || "/video/hero.mp4"}
+            poster={hero.poster || "/images/hero-poster.jpg"}
             autoPlay
             muted
             loop
@@ -44,10 +46,10 @@ export function Hero() {
               transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="glass-clear inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium"
             >
-              <Sparkles size={14} /> Same-day delivery across Dubai
+              <Sparkles size={14} /> {hero.badge}
             </motion.p>
             <h1 className="h-display mt-5 max-w-[11ch] text-[clamp(50px,9vw,128px)] leading-[0.98] md:mt-7 md:max-w-[15ch] drop-shadow-[0_4px_30px_rgba(26,0,1,0.35)]">
-              <SplitWords text="Flowers that say it beautifully" immediate delay={0.5} />
+              <SplitWords text={hero.title} immediate delay={0.5} />
             </h1>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -55,7 +57,7 @@ export function Hero() {
               transition={{ duration: 1.2, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/85 md:mt-6 md:text-[17px]"
             >
-              Fresh bouquets and elegant arrangements, hand-tied in our Meydan boutique for every moment worth remembering.
+              {hero.intro}
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 16 }}

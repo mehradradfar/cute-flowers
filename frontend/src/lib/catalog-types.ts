@@ -1,4 +1,5 @@
 import * as local from "./data";
+import { localContent, type SiteContent } from "./content";
 
 export type Budget = { id: string; label: string; min: number };
 
@@ -12,6 +13,7 @@ export type Catalog = {
   deliverySlots: string[];
   deliveryAreas: string[];
   budgets: Budget[];
+  content: SiteContent;
 };
 
 /** Built-in catalogue, used when no API is configured (design preview) or the API can't be reached. */
@@ -30,4 +32,5 @@ export const localCatalog: Catalog = {
     { id: "b3", label: "AED 600 – 900", min: 600 },
     { id: "b4", label: "AED 900+", min: 900 },
   ],
+  content: localContent,
 };

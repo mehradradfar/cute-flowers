@@ -1,0 +1,49 @@
+{% extends 'admin/base.html' %}
+{% load i18n unfold %}
+
+{% block title %}Dashboard | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+
+{% block content %}
+<div class="cf-dash">
+  <div class="cf-hello">
+    <p class="cf-eyebrow">{{ today|date:"l, j F" }}</p>
+    <h1 class="cf-h1">Good {% if request.user.first_name %}day, {{ request.user.first_name }}{% else %}day{% endif %}</h1>
+    {% if awaiting_payment %}<p class="cf-note">{{ awaiting_payment }} card order{{ awaiting_payment|pluralize }} still awaiting payment.</p>{% endif %}
+  </div>
+
+  <div class="cf-kpis">
+    {% for k in kpis %}
+      {% component "unfold/components/card.html" with href=k.link icon=k.icon %}
+        {% component "unfold/components/text.html" %}{{ k.title }}{% endcomponent %}
+        {% component "unfold/components/title.html" %}{{ k.value }}{% endcomponent %}
+      {% endcomponent %}
+    {% endfor %}
+  </div>
+
+  <div class="cf-cols">
+    <div class="cf-main">
+      {% component "unfold/components/card.html" with title="Today's deliveries" title_icon="local_shipping" %}
+        {% if today_table.rows %}
+          {% component "unfold/components/table.html" with table=today_table card_included=1 %}{% endcomponent %}
+        {% else %}
+          <p class="cf-empty">Nothing left to deliver today.</p>
+        {% endif %}
+      {% endcomponent %}
+    </div>
+    <div class="cf-side">
+      {% component "unfold/components/card.html" with title="By time slot" title_icon="schedule" %}
+        {% for s in slots %}<div class="cf-row"><span>{{ s.delivery_slot }}</span><strong>{{ s.n }}</strong></div>{% empty %}<p class="cf-empty">No deliveries today.</p>{% endfor %}
+      {% endcomponent %}
+      {% component "unfold/components/card.html" with title="New messages" title_icon="mail" %}
+        {% for m in open_messages %}<a class="cf-row cf-link" href="{% url 'admin:contact_contactmessage_change' m.pk %}"><span>{{ m.name }}</span><em>{{ m.created|timesince }} ago</em></a>{% empty %}<p class="cf-empty">All caught up.</p>{% endfor %}
+      {% endcomponent %}
+      {% component "unfold/components/card.html" with title="Quick links" title_icon="bolt" %}
+        <a class="cf-row cf-link" href="{% url 'admin:catalog_product_add' %}"><span>Add a product</span><span class="material-symbols-outlined">add</span></a>
+        <a class="cf-row cf-link" href="{% url 'admin:content_sitecontent_change' 1 %}"><span>Edit home page text</span><span class="material-symbols-outlined">edit</span></a>
+        <a class="cf-row cf-link" href="{% url 'admin:catalog_shopsettings_change' 1 %}"><span>Delivery fee & hours</span><span class="material-symbols-outlined">tune</span></a>
+      {% endcomponent %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,5 +1,6 @@
 import { API_URL } from "./api";
 import { localCatalog, type Catalog } from "./catalog-types";
+import { localContent } from "./content";
 
 /** Server-side: load the live catalogue from Django, falling back to the built-in one. */
 export async function getCatalog(): Promise<Catalog> {
@@ -10,6 +11,7 @@ export async function getCatalog(): Promise<Catalog> {
     const data = (await res.json()) as Catalog;
     // A product without an uploaded photo keeps a neutral placeholder.
     data.products = data.products.map((p) => ({ ...p, image: p.image || "/images/flatlay.jpg" }));
+    data.content = { ...localContent, ...(data.content ?? {}) };
     return data;
   } catch (e) {
     console.error("Catalogue API unavailable, using built-in catalogue:", e);

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { Faq } from "./Faq";
-import { shop, formatAED } from "@/lib/data";
+import { formatAED } from "@/lib/data";
+import { getCatalog } from "@/lib/catalog";
 import { Clock, MapPin, Truck, Wallet } from "lucide-react";
 
 export const metadata: Metadata = { title: "Delivery & FAQ" };
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const { content, shop } = await getCatalog();
   const facts = [
     { icon: Truck, t: "Same-day delivery", d: "Order before 6pm for delivery today, anywhere in Dubai." },
     { icon: Clock, t: "3-hour slots", d: "Choose 9am–12pm, 12–3pm, 3–6pm or 6–9pm at checkout." },
@@ -33,7 +35,7 @@ export default function FaqPage() {
           <h2 className="h-display text-[clamp(34px,4vw,54px)] text-primary">Questions</h2>
           <p className="mt-3 text-[15px] text-ink-soft">Can&apos;t find your answer? <Link href="/contact" className="font-semibold text-primary underline underline-offset-4">Contact us</Link>.</p>
         </div>
-        <Faq />
+        <Faq items={content.faqs} />
       </section>
     </>
   );

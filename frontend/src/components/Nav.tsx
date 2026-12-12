@@ -9,6 +9,7 @@ import { Logo } from "./Logo";
 import { useCart } from "@/lib/cart";
 import { lockScroll } from "./SmoothScroll";
 import { dockHidden } from "./MobileDock";
+import { useCatalog } from "@/lib/catalog-context";
 
 const links = [
   { href: "/shop", label: "Shop" },
@@ -21,6 +22,7 @@ const links = [
 export function Nav() {
   const pathname = usePathname();
   const { count, setOpen } = useCart();
+  const { announcement } = useCatalog().content;
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const overHero = pathname === "/" && !scrolled;
@@ -43,7 +45,10 @@ export function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4">
+      <header className="fixed inset-x-0 top-0 z-50 flex flex-col items-center px-3 pt-3 sm:pt-4">
+        {announcement && !scrolled && (
+          <p className="mb-2 max-w-[1180px] rounded-full bg-primary px-4 py-1.5 text-center text-[12px] font-medium text-white shadow-[0_8px_24px_-10px_rgba(56,0,2,0.6)] sm:text-[13px]">{announcement}</p>
+        )}
         <motion.nav
           initial={{ y: -40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

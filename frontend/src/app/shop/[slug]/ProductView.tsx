@@ -11,13 +11,17 @@ import { useCart } from "@/lib/cart";
 import { ProductCard } from "@/components/ProductCard";
 import { Reveal } from "@/components/Reveal";
 
-const views = [
+const crops = [
   { label: "Full bouquet", pos: "50% 50%", zoom: 1 },
   { label: "Bloom detail", pos: "50% 38%", zoom: 1.9 },
   { label: "Wrap & ribbon", pos: "50% 78%", zoom: 1.7 },
 ];
 
 export function ProductView({ p }: { p: Product }) {
+  // Real extra photos from the CMS when there are any; otherwise detail crops of the main photo.
+  const views = p.gallery?.length
+    ? [{ src: p.image, label: "Full bouquet", pos: "50% 50%", zoom: 1 }, ...p.gallery.slice(0, 5).map((g) => ({ src: g.src, label: g.alt || "Detail", pos: "50% 50%", zoom: 1 }))]
+    : crops.map((c) => ({ ...c, src: p.image }));
   const { add } = useCart();
   const { addOns, products } = useCatalog();
   const [size, setSize] = useState(p.sizes[Math.min(1, p.sizes.length - 1)].id);
@@ -71,7 +75,7 @@ export function ProductView({ p }: { p: Product }) {
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <Image
-                    src={p.image}
+                    src={views[view].src}
                     alt={`${p.name}, ${views[view].label.toLowerCase()}`}
                     fill
                     priority
@@ -83,7 +87,7 @@ export function ProductView({ p }: { p: Product }) {
               </AnimatePresence>
               {p.badge && <span className="glass absolute left-4 top-4 rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-primary">{p.badge}</span>}
             </motion.div>
-            <div className="mt-2.5 grid grid-cols-3 gap-2 sm:mt-3 sm:gap-3">
+            <div className={`mt-2.5 grid gap-2 sm:mt-3 sm:gap-3 ${views.length > 3 ? "grid-cols-4" : "grid-cols-3"}`}>
               {views.map((v, i) => (
                 <button
                   key={v.label}
@@ -92,7 +96,7 @@ export function ProductView({ p }: { p: Product }) {
                   aria-label={v.label}
                   aria-pressed={i === view}
                 >
-                  <Image src={p.image} alt="" fill sizes="160px" className="object-cover" style={{ objectPosition: v.pos, transform: `scale(${v.zoom})`, transformOrigin: v.pos }} />
+                  <Image src={v.src} alt="" fill sizes="160px" className="object-cover" style={{ objectPosition: v.pos, transform: `scale(${v.zoom})`, transformOrigin: v.pos }} />
                 </button>
               ))}
             </div>

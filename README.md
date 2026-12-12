@@ -3,7 +3,7 @@
 Website for Cute Flowers, a boutique flower shop in Meydan, Dubai.
 
 - `frontend/` — Next.js 16 (App Router, TypeScript, Tailwind CSS 4, Motion, Lenis). Liquid-glass, Apple-style design with a video hero and scroll-driven animations.
-- `backend/` — Django 6 + Django REST Framework API. The Django admin is the shop's back office (orders, products, prices, delivery slots and areas, messages).
+- `backend/` — Django 6 + Django REST Framework API, plus the shop's back office / CMS at `/admin/` (django-unfold): dashboard of today's deliveries, orders with printable delivery slips and cards, products with sizes and photo galleries, all page text (home hero and video, about, contact, FAQs, terms, privacy), delivery fees, slots and areas, messages and customers.
 - `preview/` — Vite build of the front end used only for the shareable design preview.
 
 ## Run locally
@@ -33,7 +33,7 @@ Tests: `cd backend && .venv/bin/python manage.py test`
 
 | Method | Path | What |
 | --- | --- | --- |
-| GET | `catalog` | Shop settings, products with sizes, occasions, palettes, flower types, add-ons, delivery slots and areas, custom budgets |
+| GET | `catalog` | Shop settings, products with sizes and photos, occasions, palettes, flower types, add-ons, delivery slots and areas, custom budgets, and all editable page text (`content`) |
 | GET | `products/<slug>` | One product |
 | POST | `orders` | Place an order. Prices, add-ons, custom bouquet budget and delivery fee are all computed on the server |
 | GET | `orders/track/<number>` | Public status timeline (no personal data) |
@@ -41,13 +41,19 @@ Tests: `cd backend && .venv/bin/python manage.py test`
 | GET/PATCH | `me` | Account details |
 | GET | `me/orders` | Order history |
 | CRUD | `me/addresses` | Saved addresses |
+| POST | `orders/<number>/payment/verify` | Confirms a card / Apple Pay payment with the provider after the customer returns |
+| POST | `orders/<number>/payment/retry` | A fresh payment link for an unpaid card order |
+| POST | `payments/stripe/webhook` | Stripe payment confirmation (signature checked) |
 | POST | `contact`, `newsletter` | Contact form, newsletter sign-up |
 
-## Before launch
+## Going live
 
-- Payment: card and Apple Pay orders are saved as "Awaiting payment". Connect a payment provider (e.g. Stripe, Network International, Telr) to `orders/views.py:create_order` and return its `payment_url`.
-- SMS / WhatsApp for login codes: wire a provider in `backend/accounts/delivery.py` (email codes already work through Django's mail settings).
-- Production settings via env: `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `CORS_ALLOWED_ORIGINS`, `POSTGRES_*`, `EMAIL_*`, `DEFAULT_FROM_EMAIL`, `SHOP_NOTIFY_EMAILS`. Serve with `gunicorn config.wsgi`, run `collectstatic`, and keep `media/` on persistent storage.
+Everything is configured by environment variables; see `backend/.env.example`.
+
+1. **Host the back end.** `backend/Dockerfile` runs on Render, Railway, Fly.io or any Docker host. Add a Postgres database (`DATABASE_URL`) and a persistent disk for uploads (`DJANGO_MEDIA_ROOT`). Migrations run on start. Then create the owner login once: `python manage.py createsuperuser`, and load the starting catalogue with `python manage.py seed_catalog`.
+2. **Payments.** Set `PAYMENT_PROVIDER=ngenius` with `NGENIUS_API_KEY` and `NGENIUS_OUTLET_REF` (Network International), or `PAYMENT_PROVIDER=stripe` with `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` (webhook URL: `/api/payments/stripe/webhook`). Card and Apple Pay orders then go to the provider's secure page and come back to `/checkout/return`. Without a provider, they're saved as "Awaiting payment".
+3. **SMS / WhatsApp login codes.** Set `SMS_PROVIDER=twilio` with `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM` (or `TWILIO_WHATSAPP_FROM` to send by WhatsApp). Email codes work through the `EMAIL_*` settings.
+4. **Connect the site.** In Vercel, set `NEXT_PUBLIC_API_URL` to the back end's address and redeploy. Content edited in the back office shows on the site within a minute.
 
 Static preview build (used for design reviews): `PREVIEW_EXPORT=1 npm run build` → `frontend/out/`.
 

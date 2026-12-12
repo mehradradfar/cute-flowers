@@ -2,21 +2,24 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { ContactForm } from "./ContactForm";
 import { ShopLocation } from "./ShopLocation";
-import { shop } from "@/lib/data";
+import { getCatalog } from "@/lib/catalog";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { InstagramIcon as Instagram } from "@/components/InstagramIcon";
 
 export const metadata: Metadata = { title: "Contact" };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { shop, content } = await getCatalog();
   const items = [
     { icon: MessageCircle, label: "WhatsApp", value: shop.whatsapp, href: `https://wa.me/${shop.whatsappIntl}` },
     { icon: Phone, label: "Call the boutique", value: shop.phone, href: `tel:${shop.phoneIntl}` },
     { icon: MapPin, label: "Visit", value: shop.address, href: "#visit" },
     { icon: Clock, label: "Opening hours", value: shop.hours },
+    ...(content.contact.instagram ? [{ icon: Instagram, label: "Instagram", value: `@${content.contact.instagram}`, href: `https://instagram.com/${content.contact.instagram}` }] : []),
   ];
   return (
     <>
-      <PageHeader eyebrow="Contact" title="We'd love to hear from you" intro="Visit the boutique in Meydan, message us on WhatsApp for the fastest reply, or send a note below." />
+      <PageHeader eyebrow="Contact" title={content.contact.title} intro={content.contact.intro} />
       <ShopLocation />
       <section className="container-x grid grid-cols-1 items-start gap-8 pb-28 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
         <div className="lg:sticky lg:top-32">

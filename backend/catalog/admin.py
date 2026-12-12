@@ -1,50 +1,82 @@
-from django.contrib import admin
 import re
 
+from django.contrib import admin
 from django.utils.html import format_html, format_html_join
+from unfold.admin import ModelAdmin, StackedInline, TabularInline
+from unfold.decorators import display
 
-from .models import AddOn, CustomBudget, DeliveryArea, DeliverySlot, FlowerType, Occasion, Palette, Product, ProductSize, ShopSettings
+from .models import AddOn, CustomBudget, DeliveryArea, DeliverySlot, FlowerType, Occasion, Palette, Product, ProductImage, ProductSize, ShopSettings
 
 
-class SizeInline(admin.TabularInline):
+class SizeInline(TabularInline):
     model = ProductSize
     extra = 0
-    fields = ["position", "code", "label", "stems", "price", "is_active"]
+    fields = ["label", "stems", "price", "code", "is_active", "position"]
+    verbose_name = "Size / variant"
+    verbose_name_plural = "Sizes & prices (AED)"
+    tab = True
+
+
+class GalleryInline(TabularInline):
+    model = ProductImage
+    extra = 0
+    fields = ["preview", "image", "alt", "position"]
+    readonly_fields = ["preview"]
+    tab = True
+
+    @admin.display(description="")
+    def preview(self, obj):
+        return format_html('<img src="{}" style="height:64px;width:52px;object-fit:cover;border-radius:8px">', obj.image.url) if obj and obj.image else ""
 
 
 @admin.register(Product)
-class ProductAdmin(admin.ModelAdmin):
-    list_display = ["thumb", "name", "kind", "from_price", "badge", "is_bestseller", "is_active", "position"]
-    list_display_links = ["thumb", "name"]
+class ProductAdmin(ModelAdmin):
+    list_display = ["thumb", "title", "kind", "from_price", "label", "is_bestseller", "is_active", "position"]
+    list_display_links = ["thumb", "title"]
     list_editable = ["is_bestseller", "is_active", "position"]
     list_filter = ["is_active", "kind", "occasions", "palette"]
+    list_filter_submit = True
     search_fields = ["name", "tagline", "slug"]
     prepopulated_fields = {"slug": ["name"]}
     filter_horizontal = ["occasions", "flowers"]
-    inlines = [SizeInline]
+    inlines = [SizeInline, GalleryInline]
+    warn_unsaved_form = True
+    fieldsets = [
+        ("Product", {"fields": ["name", "tagline", "description", "image", "kind", "badge"]}),
+        ("Where it shows", {"fields": ["occasions", "palette", "flowers", "is_bestseller", "is_active", "position"], "classes": ["tab"]}),
+        ("Web address", {"fields": ["slug"], "classes": ["tab"]}),
+    ]
 
-    @admin.display(description="")
+    @display(description="")
     def thumb(self, obj):
-        return format_html('<img src="{}" style="height:48px;width:40px;object-fit:cover;border-radius:6px">', obj.image.url) if obj.image else ""
+        return format_html('<img src="{}" style="height:52px;width:42px;object-fit:cover;border-radius:8px">', obj.image.url) if obj.image else ""
 
-    @admin.display(description="From (AED)")
+    @display(description="Product", header=True)
+    def title(self, obj):
+        return obj.name, obj.tagline
+
+    @display(description="From")
     def from_price(self, obj):
-        return obj.from_price
+        return f"AED {obj.from_price}"
+
+    @display(description="Badge", label=True)
+    def label(self, obj):
+        return obj.badge or None
 
 
 @admin.register(Palette)
-class PaletteAdmin(admin.ModelAdmin):
+class PaletteAdmin(ModelAdmin):
     list_display = ["label", "swatches", "position"]
     list_editable = ["position"]
     prepopulated_fields = {"slug": ["label"]}
 
-    @admin.display(description="Colours")
+    @display(description="Colours")
     def swatches(self, obj):
         hexes = [(c,) for c in obj.colors if isinstance(c, str) and re.fullmatch(r"#[0-9a-fA-F]{3,8}", c)]
         return format_html_join("", '<span style="display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:4px;background:{}"></span>', hexes)
 
 
-class SimpleOrdered(admin.ModelAdmin):
+class SimpleOrdered(ModelAdmin):
     list_editable = ["position"]
 
 
@@ -63,6 +95,7 @@ class FlowerTypeAdmin(SimpleOrdered):
 class AddOnAdmin(SimpleOrdered):
     list_display = ["label", "price", "is_active", "position"]
     list_editable = ["price", "is_active", "position"]
+    prepopulated_fields = {"code": ["label"]}
 
 
 @admin.register(DeliverySlot)
@@ -81,12 +114,23 @@ class DeliveryAreaAdmin(SimpleOrdered):
 class CustomBudgetAdmin(SimpleOrdered):
     list_display = ["label", "price", "is_active", "position"]
     list_editable = ["price", "is_active", "position"]
+    prepopulated_fields = {"code": ["label"]}
 
 
 @admin.register(ShopSettings)
-class ShopSettingsAdmin(admin.ModelAdmin):
+class ShopSettingsAdmin(ModelAdmin):
+    fieldsets = [
+        ("Contact details", {"fields": ["name", "address", "hours", "phone", "phone_intl", "whatsapp", "whatsapp_intl", "email", "site"]}),
+        ("Delivery", {"fields": ["delivery_fee", "free_delivery_from", "same_day_cutoff_hour"]}),
+    ]
+
     def has_add_permission(self, request):
         return not ShopSettings.objects.exists()
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+    def changelist_view(self, request, extra_context=None):
+        from django.shortcuts import redirect
+
+        return redirect("admin:catalog_shopsettings_change", ShopSettings.load().pk)

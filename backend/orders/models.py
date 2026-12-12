@@ -53,6 +53,7 @@ class Order(models.Model):
     payment_method = models.CharField(max_length=10, choices=Payment.choices)
     payment_status = models.CharField(max_length=12, choices=PaymentStatus.choices, default=PaymentStatus.PENDING)
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.CONFIRMED)
+    payment_ref = models.CharField(max_length=120, blank=True, editable=False, help_text="Reference at the payment provider.")
 
     subtotal = models.PositiveIntegerField()
     delivery_fee = models.PositiveIntegerField()

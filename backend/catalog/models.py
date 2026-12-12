@@ -77,6 +77,20 @@ class Product(Ordered):
         return min(prices) if prices else 0
 
 
+class ProductImage(Ordered):
+    """Extra photos for the product page gallery (the main photo is on the product)."""
+
+    product = models.ForeignKey(Product, related_name="gallery", on_delete=models.CASCADE)
+    image = models.ImageField(upload_to="products/")
+    alt = models.CharField("Description", max_length=120, blank=True, help_text="What the photo shows, for screen readers.")
+
+    class Meta(Ordered.Meta):
+        verbose_name = "Extra photo"
+
+    def __str__(self):
+        return f"{self.product} photo"
+
+
 class ProductSize(Ordered):
     product = models.ForeignKey(Product, related_name="sizes", on_delete=models.CASCADE)
     code = models.SlugField(help_text="Stable id, e.g. classic, deluxe.")
@@ -151,6 +165,7 @@ class ShopSettings(models.Model):
     site = models.CharField(max_length=80, default="www.cuteflowers.ae")
     address = models.CharField(max_length=200, default="Shop No. 9, Azizi Riviera 8, Meydan, Dubai")
     hours = models.CharField(max_length=80, default="Every day, 9am – 10pm")
+    email = models.EmailField(blank=True, help_text="Public contact email, optional.")
     delivery_fee = models.PositiveIntegerField(default=35, help_text="AED")
     free_delivery_from = models.PositiveIntegerField(default=400, help_text="AED subtotal for free delivery")
     same_day_cutoff_hour = models.PositiveSmallIntegerField(default=16, help_text="Orders after this hour (Dubai time) can't be delivered today.")

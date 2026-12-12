@@ -20,16 +20,21 @@ class ProductSerializer(serializers.ModelSerializer):
     flowers = serializers.SlugRelatedField(many=True, read_only=True, slug_field="name")
     palette = serializers.SlugRelatedField(read_only=True, slug_field="slug")
     type = serializers.CharField(source="kind")
+    gallery = serializers.SerializerMethodField()
 
     class Meta:
         model = Product
-        fields = ["slug", "name", "tagline", "description", "image", "price", "sizes", "occasions", "flowers", "palette", "badge", "type", "is_bestseller"]
+        fields = ["slug", "name", "tagline", "description", "image", "gallery", "price", "sizes", "occasions", "flowers", "palette", "badge", "type", "is_bestseller"]
 
     def _sizes(self, obj):
         return [s for s in obj.sizes.all() if s.is_active]
 
     def get_image(self, obj):
         return image_url(self.context.get("request"), obj.image)
+
+    def get_gallery(self, obj):
+        req = self.context.get("request")
+        return [{"src": image_url(req, g.image), "alt": g.alt} for g in obj.gallery.all()]
 
     def get_price(self, obj):
         sizes = self._sizes(obj)

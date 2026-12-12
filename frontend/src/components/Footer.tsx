@@ -12,7 +12,7 @@ const cols = [
 ];
 
 export function Footer() {
-  const { shop } = useCatalog();
+  const { shop, content } = useCatalog();
   return (
     <footer className="relative overflow-hidden bg-primary text-white">
       <div className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-[#7a3b42] opacity-40 blur-[120px]" />
@@ -47,6 +47,11 @@ export function Footer() {
               <p>
                 <a href={`tel:${shop.phoneIntl}`} className="hover:text-white">Call {shop.phone}</a>
               </p>
+              {content.contact.instagram && (
+                <p>
+                  <a href={`https://instagram.com/${content.contact.instagram}`} target="_blank" rel="noreferrer" className="hover:text-white">Instagram @{content.contact.instagram}</a>
+                </p>
+              )}
             </address>
           </div>
         </div>
