@@ -73,14 +73,14 @@ export function Hero() {
               transition={{ duration: 1.2, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
               className="mt-7 grid w-full grid-cols-1 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3 md:mt-9"
             >
-              <Link href="/shop" className="btn h-[52px] bg-white text-primary shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">Shop the collection</Link>
-              <Link href="/custom-order" className="btn h-[52px] glass-clear text-white">Design your bouquet</Link>
+              <Link href="/shop" className="btn h-[52px] bg-white text-primary shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">Shop flowers</Link>
+              <Link href="/custom-order" className="btn h-[52px] glass-clear text-white">Design your own</Link>
             </motion.div>
           </motion.div>
 
           <motion.div style={{ opacity: secondOpacity, y: secondY }} className="absolute inset-0 flex items-center justify-center px-6 text-center">
             <p className="h-display max-w-[18ch] text-[clamp(36px,5.6vw,76px)] text-white">
-              Hand-tied in Meydan. <span className="script text-blush">delivered</span> with love.
+              Say less. <span className="script text-blush">send</span> flowers.
             </p>
           </motion.div>
 

@@ -6,7 +6,7 @@ import { useCatalog } from "@/lib/catalog-context";
 import { Newsletter } from "./Newsletter";
 
 const cols = [
-  { title: "Shop", links: [["All flowers", "/shop"], ["Bouquets", "/shop?type=Bouquet"], ["Hatboxes", "/shop?type=Box"], ["Plants", "/shop?type=Plant"], ["Custom bouquet", "/custom-order"]] },
+  { title: "Shop", links: [["All flowers", "/shop"], ["Bouquets", "/shop?type=Bouquet"], ["Boxes", "/shop?type=Box"], ["Baskets", "/shop?type=Basket"], ["Vases", "/shop?type=Vase"], ["Custom bouquet", "/custom-order"]] },
   { title: "Help", links: [["Delivery & FAQ", "/faq"], ["Track an order", "/track-order"], ["Contact us", "/contact"], ["My account", "/profile"]] },
   { title: "Cute Flowers", links: [["Our story", "/about"], ["Terms of service", "/terms"], ["Privacy policy", "/privacy"]] },
 ];
@@ -21,7 +21,7 @@ export function Footer() {
         <div>
           <Logo className="h-16 w-auto text-white sm:h-20" />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/70">
-            A boutique flower shop in Meydan, Dubai. Fresh bouquets, elegant arrangements and custom designs for everyday moments and special occasions.
+            A luxury floral boutique in Al Merkadh, Dubai. Statement roses, hand-tied bouquets and floral gifts, delivered the same day across the UAE.
           </p>
           <Newsletter />
         </div>

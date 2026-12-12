@@ -103,7 +103,7 @@ export function ProductView({ p }: { p: Product }) {
           </div>
 
           <div>
-            <Reveal><p className="eyebrow">{p.type === "Box" ? "Hatbox" : p.type}</p></Reveal>
+            <Reveal><p className="eyebrow">{p.type === "Box" ? "Gift box" : p.type}</p></Reveal>
             <Reveal delay={0.05}><h1 className="h-display mt-2 text-[clamp(42px,5.5vw,76px)] leading-[1] text-primary">{p.name}</h1></Reveal>
             <Reveal delay={0.1}><p className="mt-2 text-[16px] text-ink-soft sm:text-[18px]">{p.tagline}</p></Reveal>
             <Reveal delay={0.15}><p className="mt-4 text-[26px] font-semibold sm:mt-6 sm:text-[28px] text-ink tabular-nums">{formatAED(total)}</p></Reveal>
@@ -178,8 +178,8 @@ export function ProductView({ p }: { p: Product }) {
             <div className="mt-8 divide-y divide-primary/10 border-y border-primary/10">
               {[
                 ["Flowers in this design", p.flowers.join(", ") + ". Exact stems may vary with the season; we always keep the look and palette."],
-                ["Caring for your flowers", "Trim stems at an angle, use fresh cool water and change it every two days. Keep away from direct sun and AC vents."],
-                ["Delivery", "Same-day delivery across Dubai for orders placed before 6pm. Choose a 3-hour slot at checkout. Free delivery on orders from AED 400."],
+                ["Caring for your flowers", "Keep them away from direct sun and AC vents. For vases, trim the stems and change the water every two days. For boxes, add a little water to the foam every two days."],
+                ["Delivery", "Same-day delivery across the UAE: order by 6pm for Dubai and Sharjah, or 2pm for the other emirates. Choose a 2-hour slot at checkout. Free delivery in Dubai on orders over AED 300."],
               ].map(([q, a]) => (
                 <details key={q} className="group py-4">
                   <summary className="flex cursor-pointer list-none items-center justify-between text-[15px] font-semibold">

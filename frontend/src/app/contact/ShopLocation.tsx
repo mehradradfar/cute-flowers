@@ -6,8 +6,8 @@ import { Navigation } from "lucide-react";
 import { useCatalog } from "@/lib/catalog-context";
 import { Logo } from "@/components/Logo";
 
-const MAP_QUERY = "Azizi Riviera 8, Meydan, Dubai";
-const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MAP_QUERY)}`;
+const MAP_QUERY = "Cute Flowers, 58F3+49 Al Merkadh, Dubai";
+const directions = "https://maps.app.goo.gl/gjhkpKMM5BUDy63J8";
 const liveMap = process.env.NEXT_PUBLIC_PREVIEW !== "1";
 const embed = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=15&output=embed`;
 
@@ -24,7 +24,7 @@ function MapArt() {
       <path d="M0 130 H600 M190 0 V420 M400 0 V260" stroke="#ffffff" strokeWidth="14" />
       <path d="M0 130 H600 M190 0 V420 M400 0 V260" stroke="#e5dbda" strokeWidth="1" strokeDasharray="6 8" />
       <path d="M260 230 C 300 200 340 205 380 190" stroke="#ffffff" strokeWidth="9" fill="none" />
-      <text x="205" y="122" fontSize="13" fill="#9c8b8c" fontFamily="Montserrat, sans-serif">Meydan</text>
+      <text x="205" y="122" fontSize="13" fill="#9c8b8c" fontFamily="Montserrat, sans-serif">Al Merkadh</text>
       <text x="410" y="252" fontSize="12" fill="#9c8b8c" fontFamily="Montserrat, sans-serif">Dubai Creek Lagoon</text>
     </svg>
   );
@@ -36,7 +36,7 @@ export function ShopLocation() {
     <section id="visit" className="container-x scroll-mt-28 pb-16">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.15fr_1fr]">
         <motion.figure initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="relative min-h-[360px] overflow-hidden rounded-[36px] lg:min-h-[460px]">
-          <Image src="/images/boutique.jpg" alt="Inside the Cute Flowers boutique in Azizi Riviera 8, Meydan" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+          <Image src="/images/boutique.jpg" alt="Inside the Cute Flowers boutique in Al Merkadh, Dubai" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
           <figcaption className="glass-dark absolute bottom-5 left-5 right-5 flex items-center gap-4 rounded-[24px] p-4 sm:right-auto sm:max-w-sm">
             <Logo className="h-10 w-auto shrink-0 text-white" />
@@ -54,7 +54,7 @@ export function ShopLocation() {
             <span className="absolute left-1/2 top-full mt-2 h-3 w-8 -translate-x-1/2 rounded-full bg-primary/25 blur-[3px]" />
           </div>
           <a href={directions} target="_blank" rel="noreferrer" className="glass absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4 rounded-[24px] p-4 transition-transform hover:-translate-y-0.5">
-            <span className="text-[14px]"><b className="block font-semibold text-primary">Shop No. 9, Azizi Riviera 8</b><span className="text-ink-soft">Meydan, Dubai · tap for directions</span></span>
+            <span className="text-[14px]"><b className="block font-semibold text-primary">Cute Flowers boutique</b><span className="text-ink-soft">Al Merkadh, Dubai · tap for directions</span></span>
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white"><Navigation size={17} /></span>
           </a>
         </motion.div>

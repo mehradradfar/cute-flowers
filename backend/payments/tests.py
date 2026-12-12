@@ -106,7 +106,7 @@ class BackOfficeTests(TestCase):
 
     def test_catalog_includes_editable_content(self):
         c = APIClient().get("/api/catalog").json()["content"]
-        self.assertEqual(c["hero"]["title"], "Flowers that say it beautifully")
-        self.assertEqual(len(c["faqs"]), 8)
+        self.assertEqual(c["hero"]["title"], "Designed to be unforgettable.")
+        self.assertEqual(len(c["faqs"]), 9)
         self.assertEqual(c["legal"]["terms"]["sections"][0]["heading"], "Orders")
         self.assertEqual(len(c["about"]["values"]), 3)

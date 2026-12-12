@@ -13,7 +13,7 @@ const steps = [
   },
   {
     title: "Tied by hand",
-    body: "Every bouquet is designed and hand-tied by our florists in the Meydan atelier, then wrapped in our signature burgundy paper and satin ribbon.",
+    body: "Every bouquet is designed and hand-tied by our florists in our Dubai boutique, then wrapped in our signature burgundy paper and satin ribbon.",
     image: "/images/hero-atelier.jpg",
   },
   {

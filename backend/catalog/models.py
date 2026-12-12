@@ -47,6 +47,7 @@ class Product(Ordered):
     class Kind(models.TextChoices):
         BOUQUET = "Bouquet"
         BOX = "Box"
+        BASKET = "Basket"
         VASE = "Vase"
         PLANT = "Plant"
 
@@ -158,16 +159,16 @@ class ShopSettings(models.Model):
     """Single row of shop-wide settings, editable in the admin."""
 
     name = models.CharField(max_length=80, default="Cute Flowers")
-    phone = models.CharField(max_length=40, default="04 332 4736")
-    phone_intl = models.CharField(max_length=40, default="+97143324736")
+    phone = models.CharField(max_length=40, default="+971 50 193 3649")
+    phone_intl = models.CharField(max_length=40, default="+971501933649")
     whatsapp = models.CharField(max_length=40, default="050 193 3649")
     whatsapp_intl = models.CharField(max_length=40, default="971501933649")
     site = models.CharField(max_length=80, default="www.cuteflowers.ae")
-    address = models.CharField(max_length=200, default="Shop No. 9, Azizi Riviera 8, Meydan, Dubai")
+    address = models.CharField(max_length=200, default="Al Merkadh, Dubai, UAE")
     hours = models.CharField(max_length=80, default="Every day, 9am – 10pm")
     email = models.EmailField(blank=True, help_text="Public contact email, optional.")
-    delivery_fee = models.PositiveIntegerField(default=35, help_text="AED")
-    free_delivery_from = models.PositiveIntegerField(default=400, help_text="AED subtotal for free delivery")
+    delivery_fee = models.PositiveIntegerField(default=25, help_text="AED")
+    free_delivery_from = models.PositiveIntegerField(default=300, help_text="AED subtotal for free delivery")
     same_day_cutoff_hour = models.PositiveSmallIntegerField(default=16, help_text="Orders after this hour (Dubai time) can't be delivered today.")
 
     class Meta:

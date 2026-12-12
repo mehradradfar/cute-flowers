@@ -8,7 +8,7 @@ export default function NotFound() {
       <div className="absolute inset-0 bg-[#1a0001]/55" />
       <div className="glass-dark relative max-w-lg rounded-[40px] p-10 sm:p-14">
         <p className="script text-[96px] leading-none text-blush">oops</p>
-        <h1 className="h-display mt-4 text-[clamp(34px,5vw,54px)]">This page has wilted</h1>
+        <h1 className="h-display mt-4 text-[clamp(34px,5vw,54px)]">This bloom has wilted</h1>
         <p className="mt-3 text-[16px] text-white/75">The page you&apos;re looking for doesn&apos;t exist or has moved. Let&apos;s get you back to the flowers.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/" className="btn bg-white text-primary">Back home</Link>

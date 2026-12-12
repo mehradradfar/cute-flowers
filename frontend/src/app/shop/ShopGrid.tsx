@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
 import { useCatalog } from "@/lib/catalog-context";
 import { ProductCard } from "@/components/ProductCard";
 
-const types = ["Bouquet", "Box", "Vase", "Plant"] as const;
+const types = ["Bouquet", "Box", "Basket", "Vase"] as const;
 const sorts = [
   { id: "featured", label: "Featured" },
   { id: "low", label: "Price: low to high" },
@@ -20,7 +20,9 @@ export function ShopGrid() {
   const [occasion, setOccasion] = useState<string | null>(params.get("occasion"));
   const [type, setType] = useState<string | null>(params.get("type"));
   const [palette, setPalette] = useState<string | null>(null);
-  const [maxPrice, setMaxPrice] = useState(600);
+  const priceCap = useMemo(() => Math.ceil(Math.max(0, ...products.map((p) => p.price)) / 50) * 50, [products]);
+  const [maxPrice, setMaxPrice] = useState(Infinity);
+  const shownMax = Math.min(maxPrice, priceCap);
   const [sort, setSort] = useState("featured");
   const [panel, setPanel] = useState(false);
   const rail = useRef<HTMLDivElement>(null);
@@ -56,7 +58,7 @@ export function ShopGrid() {
     setOccasion(null);
     setType(null);
     setPalette(null);
-    setMaxPrice(600);
+    setMaxPrice(Infinity);
   };
 
   return (
@@ -106,7 +108,7 @@ export function ShopGrid() {
                 <p className="label">Type</p>
                 <div className="flex flex-wrap gap-2">
                   {types.map((t) => (
-                    <button key={t} className="chip" aria-pressed={type === t} onClick={() => setType(type === t ? null : t)}>{t === "Box" ? "Hatbox" : t}</button>
+                    <button key={t} className="chip" aria-pressed={type === t} onClick={() => setType(type === t ? null : t)}>{t === "Box" ? "Boxes" : t + "s"}</button>
                   ))}
                 </div>
               </div>
@@ -122,8 +124,8 @@ export function ShopGrid() {
                 </div>
               </div>
               <div>
-                <label className="label" htmlFor="price">Up to AED {maxPrice}</label>
-                <input id="price" type="range" min={200} max={600} step={20} value={maxPrice} onChange={(e) => setMaxPrice(+e.target.value)} className="w-full accent-[#380002]" />
+                <label className="label" htmlFor="price">Up to AED {shownMax.toLocaleString("en-AE")}</label>
+                <input id="price" type="range" min={300} max={priceCap} step={50} value={shownMax} onChange={(e) => setMaxPrice(+e.target.value)} className="w-full accent-[#380002]" />
                 <button onClick={reset} className="mt-4 text-[14px] font-semibold text-primary underline underline-offset-4">Clear all filters</button>
               </div>
             </div>

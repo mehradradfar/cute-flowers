@@ -1,71 +1,69 @@
 {
  "products": [
   {
-   "slug": "blush-peony-bouquet",
-   "name": "Blush Peony",
-   "tagline": "Peonies and garden roses in burgundy wrap",
-   "description": "Soft blush peonies and David Austin–style garden roses, loosely hand-tied with eucalyptus and astilbe, then wrapped in our signature burgundy paper and satin ribbon.",
-   "image": "/images/blush-peony.jpg",
-   "price": 320,
+   "slug": "blush-rose-dome",
+   "name": "Blush Rose Dome",
+   "tagline": "Blush garden roses in clear glass",
+   "description": "A cloud of blush garden roses rising from clear glass, tied with our satin ribbon. Romantic, soft, impossible to ignore.",
+   "image": "/images/products/blush-rose-dome.jpg",
+   "price": 950,
    "sizes": [
     {
      "id": "classic",
      "label": "Classic",
-     "stems": "15–18 stems",
-     "price": 320
+     "stems": "As pictured",
+     "price": 950
     },
     {
      "id": "deluxe",
      "label": "Deluxe",
-     "stems": "25–30 stems",
-     "price": 464
+     "stems": "About 40% more stems",
+     "price": 1375
     },
     {
      "id": "grand",
      "label": "Grand",
-     "stems": "40+ stems",
-     "price": 672
+     "stems": "Statement size",
+     "price": 1900
     }
    ],
    "occasions": [
     "love",
     "birthday",
-    "thank-you"
+    "congrats"
    ],
    "flowers": [
-    "Peonies",
-    "Roses",
-    "Eucalyptus"
+    "Roses"
    ],
    "palette": "blush",
-   "badge": "Bestseller",
-   "type": "Bouquet"
+   "type": "Vase",
+   "badge": "Bestseller"
   },
   {
-   "slug": "red-velvet-roses",
-   "name": "Red Velvet",
-   "tagline": "Long-stem red roses, timeless and bold",
-   "description": "Long-stem red roses with deep velvet petals, framed in matte black and burgundy paper. The classic way to say it.",
-   "image": "/images/red-roses.jpg",
-   "price": 380,
+   "slug": "crimson-velvet-bouquet",
+   "name": "Crimson Velvet Bouquet",
+   "tagline": "Red roses in deep bordeaux wrap",
+   "description": "A dense dome of red roses wrapped in deep bordeaux. The classic declaration, done properly.",
+   "image": "/images/products/crimson-velvet-bouquet.jpg",
+   "price": 650,
    "sizes": [
     {
      "id": "classic",
      "label": "Classic",
-     "stems": "15–18 stems",
-     "price": 380
+     "stems": "As pictured",
+     "price": 650
     },
     {
      "id": "deluxe",
      "label": "Deluxe",
-     "stems": "25–30 stems",
-     "price": 551
+     "stems": "About 40% more stems",
+     "price": 945
     },
     {
      "id": "grand",
      "label": "Grand",
-     "stems": "40+ stems",
-     "price": 798
+     "stems": "Statement size",
+     "price": 1300
     }
    ],
    "occasions": [
@@ -76,185 +74,395 @@
     "Roses"
    ],
    "palette": "burgundy",
-   "badge": "Signature",
-   "type": "Bouquet"
+   "type": "Bouquet",
+   "badge": "Signature"
   },
   {
-   "slug": "ivory-garden",
-   "name": "Ivory Garden",
-   "tagline": "White roses, lisianthus and fresh greens",
-   "description": "A calm, elegant mix of white roses and lisianthus with eucalyptus and ruscus, wrapped in cream paper with a burgundy ribbon.",
-   "image": "/images/white-garden.jpg",
-   "price": 290,
+   "slug": "rouge-and-blush-box",
+   "name": "Rouge & Blush Box",
+   "tagline": "Red and pale pink roses in a cream hat box",
+   "description": "Ruffled red and pale pink roses in our cream hat box, finished with a sheer ribbon.",
+   "image": "/images/products/rouge-and-blush-box-detail.jpg",
+   "price": 520,
    "sizes": [
     {
      "id": "classic",
      "label": "Classic",
-     "stems": "15–18 stems",
-     "price": 290
+     "stems": "As pictured",
+     "price": 520
     },
     {
      "id": "deluxe",
      "label": "Deluxe",
-     "stems": "25–30 stems",
-     "price": 421
+     "stems": "About 40% more stems",
+     "price": 755
     },
     {
      "id": "grand",
      "label": "Grand",
-     "stems": "40+ stems",
-     "price": 609
-    }
-   ],
-   "occasions": [
-    "wedding",
-    "sympathy",
-    "new-baby",
-    "thank-you"
-   ],
-   "flowers": [
-    "Roses",
-    "Lisianthus",
-    "Eucalyptus"
-   ],
-   "palette": "ivory",
-   "type": "Bouquet"
-  },
-  {
-   "slug": "dusty-rose-hatbox",
-   "name": "Rose Hatbox",
-   "tagline": "A dome of dusty-pink roses in a burgundy box",
-   "description": "Tightly arranged dusty-pink roses in our round burgundy hatbox. No vase needed, made to last and easy to gift.",
-   "image": "/images/rose-box.jpg",
-   "price": 450,
-   "sizes": [
-    {
-     "id": "classic",
-     "label": "Classic",
-     "stems": "15–18 stems",
-     "price": 450
-    },
-    {
-     "id": "deluxe",
-     "label": "Deluxe",
-     "stems": "25–30 stems",
-     "price": 653
-    },
-    {
-     "id": "grand",
-     "label": "Grand",
-     "stems": "40+ stems",
-     "price": 945
+     "stems": "Statement size",
+     "price": 1040
     }
    ],
    "occasions": [
     "love",
-    "birthday",
-    "congrats"
+    "birthday"
    ],
    "flowers": [
     "Roses"
    ],
-   "palette": "dusty",
-   "badge": "New",
+   "palette": "burgundy",
    "type": "Box"
   },
   {
-   "slug": "pastel-meadow",
-   "name": "Pastel Meadow",
-   "tagline": "Ranunculus, sweet peas and spray roses",
-   "description": "A garden-gathered mix of peach ranunculus, lilac, sweet peas and spray roses in sheer blush wrap. Light, airy and joyful.",
-   "image": "/images/pastel-garden.jpg",
-   "price": 340,
+   "slug": "peach-blush-bouquet",
+   "name": "Peach Blush Bouquet",
+   "tagline": "Spray roses, carnations and hydrangea in peach",
+   "description": "Spray roses, carnations, hydrangea and white chrysanthemum in peach wrap. Light, sweet, and made for birthdays.",
+   "image": "/images/products/peach-blush-bouquet.jpg",
+   "price": 395,
    "sizes": [
     {
      "id": "classic",
      "label": "Classic",
-     "stems": "15–18 stems",
-     "price": 340
+     "stems": "As pictured",
+     "price": 395
     },
     {
      "id": "deluxe",
      "label": "Deluxe",
-     "stems": "25–30 stems",
-     "price": 493
+     "stems": "About 40% more stems",
+     "price": 575
     },
     {
      "id": "grand",
      "label": "Grand",
-     "stems": "40+ stems",
-     "price": 714
+     "stems": "Statement size",
+     "price": 790
     }
    ],
    "occasions": [
     "birthday",
-    "new-baby",
-    "thank-you"
+    "thank-you",
+    "new-baby"
    ],
    "flowers": [
-    "Ranunculus",
-    "Roses"
+    "Spray roses",
+    "Carnations",
+    "Hydrangea",
+    "Chrysanthemum"
    ],
    "palette": "pastel",
    "type": "Bouquet"
   },
   {
-   "slug": "white-orchid",
-   "name": "White Orchid",
-   "tagline": "Phalaenopsis in a burgundy ceramic pot",
-   "description": "A double-stem white phalaenopsis orchid, planted in moss and a matte burgundy ceramic pot. Blooms for weeks.",
-   "image": "/images/orchid.jpg",
-   "price": 395,
+   "slug": "ivory-grace-box",
+   "name": "Ivory Grace Box",
+   "tagline": "White lilies and roses with seed heads",
+   "description": "White lilies, white roses and sculptural seed heads. Calm and quietly elegant.",
+   "image": "/images/products/ivory-grace-box.jpg",
+   "price": 480,
    "sizes": [
     {
-     "id": "single",
-     "label": "Single stem",
-     "stems": "1 stem",
-     "price": 395
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 480
     },
     {
-     "id": "double",
-     "label": "Double stem",
-     "stems": "2 stems",
-     "price": 545
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 695
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 960
     }
    ],
    "occasions": [
-    "congrats",
-    "thank-you",
-    "sympathy"
+    "sympathy",
+    "wedding",
+    "thank-you"
    ],
    "flowers": [
-    "Orchids"
+    "Lilies",
+    "Roses"
    ],
    "palette": "ivory",
-   "type": "Plant"
+   "type": "Box"
   },
   {
-   "slug": "midnight-calla",
-   "name": "Midnight Calla",
-   "tagline": "Calla lilies, ranunculus and tulips in glass",
-   "description": "Burgundy calla lilies with dark ranunculus and dusty-pink tulips, arranged in a clear glass cylinder vase.",
-   "image": "/images/calla-vase.jpg",
+   "slug": "pastel-cloud-hatbox",
+   "name": "Pastel Cloud Hatbox",
+   "tagline": "Blush roses, daisies and baby's breath",
+   "description": "Blush roses, white daisies and baby's breath with a pop of green, in our signature hat box.",
+   "image": "/images/products/pastel-cloud-hatbox.jpg",
    "price": 420,
    "sizes": [
     {
      "id": "classic",
      "label": "Classic",
-     "stems": "15–18 stems",
+     "stems": "As pictured",
      "price": 420
     },
     {
      "id": "deluxe",
      "label": "Deluxe",
-     "stems": "25–30 stems",
-     "price": 609
+     "stems": "About 40% more stems",
+     "price": 610
     },
     {
      "id": "grand",
      "label": "Grand",
-     "stems": "40+ stems",
-     "price": 882
+     "stems": "Statement size",
+     "price": 840
+    }
+   ],
+   "occasions": [
+    "birthday",
+    "new-baby",
+    "thank-you"
+   ],
+   "flowers": [
+    "Roses",
+    "Baby's breath"
+   ],
+   "palette": "blush",
+   "type": "Box",
+   "badge": "New"
+  },
+  {
+   "slug": "golden-meadow-basket",
+   "name": "Golden Meadow Basket",
+   "tagline": "Sunflowers and protea in a woven basket",
+   "description": "Sunflowers, white chrysanthemum, protea and trailing amaranthus in a woven basket. Sunshine in a basket.",
+   "image": "/images/products/golden-meadow-basket.jpg",
+   "price": 550,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 550
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 800
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1100
+    }
+   ],
+   "occasions": [
+    "birthday",
+    "congrats",
+    "thank-you"
+   ],
+   "flowers": [
+    "Sunflowers",
+    "Chrysanthemum"
+   ],
+   "palette": "sunset",
+   "type": "Basket",
+   "gallery": [
+    {
+     "src": "/images/products/golden-meadow-basket.jpg",
+     "alt": "Golden Meadow Basket, full view"
+    },
+    {
+     "src": "/images/products/golden-meadow-basket-detail.jpg",
+     "alt": "Sunflowers and protea up close"
+    }
+   ]
+  },
+  {
+   "slug": "serenity-white-tribute",
+   "name": "Serenity White Tribute",
+   "tagline": "White roses and lilies in a black box",
+   "description": "White roses, lilies and veronica in a black box with a satin ribbon. A gentle way to say you're thinking of them.",
+   "image": "/images/products/serenity-white-tribute.jpg",
+   "price": 590,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 590
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 855
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1180
+    }
+   ],
+   "occasions": [
+    "sympathy"
+   ],
+   "flowers": [
+    "Roses",
+    "Lilies"
+   ],
+   "palette": "ivory",
+   "type": "Box"
+  },
+  {
+   "slug": "verdant-white-box",
+   "name": "Verdant White Box",
+   "tagline": "White roses, gerberas and green hydrangea",
+   "description": "White roses, gerberas, chrysanthemum and green hydrangea in a pearl box. Fresh, pure and generous.",
+   "image": "/images/products/verdant-white-box.jpg",
+   "price": 620,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 620
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 900
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1240
+    }
+   ],
+   "occasions": [
+    "sympathy",
+    "thank-you",
+    "new-baby"
+   ],
+   "flowers": [
+    "Roses",
+    "Chrysanthemum",
+    "Hydrangea"
+   ],
+   "palette": "ivory",
+   "type": "Box"
+  },
+  {
+   "slug": "autumn-sun-box",
+   "name": "Autumn Sun Box",
+   "tagline": "Sunflowers, kangaroo paw and burgundy foliage",
+   "description": "Sunflowers, kangaroo paw and burgundy foliage. Warm, wild and full of texture.",
+   "image": "/images/products/autumn-sun-box.jpg",
+   "price": 450,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 450
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 655
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 900
+    }
+   ],
+   "occasions": [
+    "birthday",
+    "congrats",
+    "thank-you"
+   ],
+   "flowers": [
+    "Sunflowers"
+   ],
+   "palette": "sunset",
+   "type": "Box"
+  },
+  {
+   "slug": "emerald-whisper-hatbox",
+   "name": "Emerald Whisper Hatbox",
+   "tagline": "Green sunflowers, white roses and hydrangea",
+   "description": "Green sunflowers, white roses, alstroemeria and green hydrangea. Fresh and modern.",
+   "image": "/images/products/emerald-whisper-hatbox.jpg",
+   "price": 495,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 495
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 720
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 990
+    }
+   ],
+   "occasions": [
+    "thank-you",
+    "congrats",
+    "new-baby"
+   ],
+   "flowers": [
+    "Sunflowers",
+    "Roses",
+    "Hydrangea"
+   ],
+   "palette": "ivory",
+   "type": "Box"
+  },
+  {
+   "slug": "bordeaux-tote",
+   "name": "Bordeaux Tote",
+   "tagline": "Red roses and anthurium in our burgundy tote",
+   "description": "Red roses, anthurium and autumn leaves in our burgundy tote. Bold, deep and ready to carry.",
+   "image": "/images/products/bordeaux-tote.jpg",
+   "price": 560,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 560
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 810
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1120
     }
    ],
    "occasions": [
@@ -262,50 +470,91 @@
     "congrats"
    ],
    "flowers": [
-    "Calla lilies",
-    "Ranunculus",
-    "Tulips"
+    "Roses",
+    "Anthurium"
    ],
    "palette": "burgundy",
-   "type": "Vase"
+   "type": "Box",
+   "badge": "New"
   },
   {
-   "slug": "cloud-nine",
-   "name": "Cloud Nine",
-   "tagline": "A cloud of baby's breath in blush wrap",
-   "description": "An abundant cloud of white gypsophila, wrapped in blush tissue and tied with burgundy satin. Simple and dreamy.",
-   "image": "/images/babys-breath.jpg",
-   "price": 240,
+   "slug": "violet-reverie-basket",
+   "name": "Violet Reverie Basket",
+   "tagline": "Purple callas and hydrangea in a basket",
+   "description": "Purple calla lilies, ornamental kale, hydrangea and wax flower in a generous basket. A celebration piece.",
+   "image": "/images/products/violet-reverie-basket.jpg",
+   "price": 690,
    "sizes": [
     {
      "id": "classic",
      "label": "Classic",
-     "stems": "15–18 stems",
-     "price": 240
+     "stems": "As pictured",
+     "price": 690
     },
     {
      "id": "deluxe",
      "label": "Deluxe",
-     "stems": "25–30 stems",
-     "price": 348
+     "stems": "About 40% more stems",
+     "price": 1000
     },
     {
      "id": "grand",
      "label": "Grand",
-     "stems": "40+ stems",
-     "price": 504
+     "stems": "Statement size",
+     "price": 1380
     }
    ],
    "occasions": [
-    "new-baby",
+    "congrats",
     "birthday",
     "wedding"
    ],
    "flowers": [
-    "Baby's breath"
+    "Calla lilies",
+    "Hydrangea"
    ],
-   "palette": "ivory",
-   "type": "Bouquet"
+   "palette": "violet",
+   "type": "Basket"
+  },
+  {
+   "slug": "lily-blush-hatbox",
+   "name": "Lily Blush Hatbox",
+   "tagline": "Oriental lilies and pink roses in a hat box",
+   "description": "Oriental lilies, pink roses and hydrangea in our cream hat box. Fragrant and graceful.",
+   "image": "/images/products/lily-blush-hatbox.jpg",
+   "price": 520,
+   "sizes": [
+    {
+     "id": "classic",
+     "label": "Classic",
+     "stems": "As pictured",
+     "price": 520
+    },
+    {
+     "id": "deluxe",
+     "label": "Deluxe",
+     "stems": "About 40% more stems",
+     "price": 755
+    },
+    {
+     "id": "grand",
+     "label": "Grand",
+     "stems": "Statement size",
+     "price": 1040
+    }
+   ],
+   "occasions": [
+    "love",
+    "birthday",
+    "thank-you"
+   ],
+   "flowers": [
+    "Lilies",
+    "Roses",
+    "Hydrangea"
+   ],
+   "palette": "blush",
+   "type": "Box"
   }
  ],
  "occasions": [
@@ -376,6 +625,24 @@
    ]
   },
   {
+   "id": "sunset",
+   "label": "Golden sunset",
+   "colors": [
+    "#f6d36b",
+    "#e8893a",
+    "#8a3b1f"
+   ]
+  },
+  {
+   "id": "violet",
+   "label": "Violet",
+   "colors": [
+    "#e3d6f1",
+    "#9b7bc4",
+    "#4b2a63"
+   ]
+  },
+  {
    "id": "dusty",
    "label": "Dusty rose",
    "colors": [
@@ -387,75 +654,78 @@
  ],
  "flowerTypes": [
   "Roses",
-  "Peonies",
-  "Ranunculus",
-  "Lisianthus",
-  "Tulips",
-  "Calla lilies",
-  "Orchids",
-  "Baby's breath",
+  "Spray roses",
+  "Lilies",
   "Hydrangea",
-  "Eucalyptus"
+  "Sunflowers",
+  "Orchids",
+  "Calla lilies",
+  "Chrysanthemum",
+  "Carnations",
+  "Anthurium",
+  "Baby's breath",
+  "Delphinium"
  ],
  "addOns": [
   {
-   "id": "vase",
-   "label": "Glass vase",
+   "id": "chocolate",
+   "label": "Chocolates",
    "price": 75
   },
   {
-   "id": "chocolate",
-   "label": "Belgian chocolates",
-   "price": 85
+   "id": "balloon",
+   "label": "Balloon",
+   "price": 45
   },
   {
    "id": "candle",
-   "label": "Scented candle",
+   "label": "Signature candle",
    "price": 120
   },
   {
-   "id": "balloon",
-   "label": "Helium balloon",
-   "price": 45
+   "id": "express",
+   "label": "Express 3-hour delivery (Dubai)",
+   "price": 35
   }
  ],
  "deliverySlots": [
-  "9am – 12pm",
-  "12pm – 3pm",
-  "3pm – 6pm",
-  "6pm – 9pm"
+  "9am – 11am",
+  "11am – 1pm",
+  "1pm – 3pm",
+  "3pm – 5pm",
+  "5pm – 7pm",
+  "7pm – 9pm",
+  "8pm – 10pm"
  ],
  "deliveryAreas": [
-  "Dubai Marina",
-  "Downtown Dubai",
-  "Meydan",
-  "Business Bay",
-  "Jumeirah",
-  "Palm Jumeirah",
-  "Al Barsha",
-  "Dubai Hills",
-  "Other area in Dubai"
+  "Dubai",
+  "Sharjah",
+  "Abu Dhabi",
+  "Ajman",
+  "Ras Al Khaimah",
+  "Fujairah",
+  "Umm Al Quwain"
  ],
  "budgets": [
   {
    "id": "b1",
-   "label": "AED 250 – 400",
-   "min": 250
+   "label": "AED 350 – 500",
+   "min": 350
   },
   {
    "id": "b2",
-   "label": "AED 400 – 600",
-   "min": 400
+   "label": "AED 500 – 800",
+   "min": 500
   },
   {
    "id": "b3",
-   "label": "AED 600 – 900",
-   "min": 600
+   "label": "AED 800 – 1,200",
+   "min": 800
   },
   {
    "id": "b4",
-   "label": "AED 900+",
-   "min": 900
+   "label": "AED 1,200+",
+   "min": 1200
   }
  ]
 }

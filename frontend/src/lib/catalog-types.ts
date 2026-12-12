@@ -1,4 +1,5 @@
 import * as local from "./data";
+import catalogJson from "./catalog.json";
 import { localContent, type SiteContent } from "./content";
 
 export type Budget = { id: string; label: string; min: number };
@@ -25,12 +26,7 @@ export const localCatalog: Catalog = {
   flowerTypes: local.flowerTypes,
   addOns: local.addOns,
   deliverySlots: local.deliverySlots,
-  deliveryAreas: ["Dubai Marina", "Downtown Dubai", "Meydan", "Business Bay", "Jumeirah", "Palm Jumeirah", "Al Barsha", "Dubai Hills", "Other area in Dubai"],
-  budgets: [
-    { id: "b1", label: "AED 250 – 400", min: 250 },
-    { id: "b2", label: "AED 400 – 600", min: 400 },
-    { id: "b3", label: "AED 600 – 900", min: 600 },
-    { id: "b4", label: "AED 900+", min: 900 },
-  ],
+  deliveryAreas: catalogJson.deliveryAreas,
+  budgets: catalogJson.budgets,
   content: localContent,
 };

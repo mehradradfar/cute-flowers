@@ -14,80 +14,83 @@ export type SiteContent = {
 export const localContent: SiteContent = {
   "announcement": "",
   "hero": {
-    "badge": "Same-day delivery across Dubai",
-    "title": "Flowers that say it beautifully",
-    "intro": "Fresh bouquets and elegant arrangements, hand-tied in our Meydan boutique for every moment worth remembering.",
+    "badge": "Same-day delivery across the UAE",
+    "title": "Designed to be unforgettable.",
+    "intro": "Luxury flowers and floral gifts, hand-finished in Dubai and delivered the same day across the UAE.",
     "video": "",
     "poster": ""
   },
-  "statement": "We believe flowers are a language of their own. Every stem we choose and every ribbon we tie is a way of saying what words cannot.",
+  "statement": "Luxury isn't just seen, it's felt. Every stem we choose and every ribbon we tie is designed to leave a lasting impression.",
   "about": {
-    "title": "Delivering happiness through flowers",
-    "intro": "Cute Flowers is a boutique flower shop in Meydan, Dubai, specialising in fresh flowers, elegant bouquets and customised floral arrangements for everyday moments and special occasions.",
+    "title": "Luxury, felt.",
+    "intro": "Cute Flowers is a luxury floral boutique in Al Merkadh, Dubai. We design statement roses, hand-tied bouquets and gift boxes for the moments that matter: love, birthdays, new arrivals, apologies, celebrations and goodbyes.",
     "story": [
-      "We started Cute Flowers with one simple idea: flowers should make people happy, from the moment they are ordered to long after they are delivered.",
-      "That's why our boutique is designed around craft. Our florists hand-select every stem, compose each bouquet by hand and finish it in our signature burgundy wrap, so it feels as special to receive as it was to send.",
-      "Whether it's a birthday, a thank-you, a new arrival or just because, we're here to help you say it beautifully."
+      "Every arrangement is built by hand in our boutique from fresh stems, wrapped in our signature boxes and ribbons, and delivered across the UAE the same day.",
+      "We believe luxury isn't only seen, it's felt. It's the weight of a hundred roses in your arms, the scent of lilies when the door opens, the card that says exactly the right thing. That's what we design for."
     ],
-    "image": "",
+    "image": "/images/products/lifestyle-desert-sunset.jpg",
     "values": [
       {
         "title": "Fresh, always",
-        "body": "Stems are chosen every morning and arranged to order, never pre-made."
+        "body": "Flowers arrive daily, and anything less than perfect never leaves the boutique."
       },
       {
-        "title": "Soft and modern",
-        "body": "A gentle, charming style: loose hand-tied shapes, considered palettes, signature burgundy wrap."
+        "title": "Designed, not assembled",
+        "body": "Every piece is styled by a florist, never built from a template."
       },
       {
-        "title": "Made personal",
-        "body": "From a single rose to a fully custom design, every order carries a hand-written card."
+        "title": "On time, every time",
+        "body": "Same-day delivery across the UAE, with express 3-hour delivery in Dubai."
       }
     ]
   },
   "contact": {
-    "title": "We'd love to hear from you",
-    "intro": "Visit the boutique in Meydan, message us on WhatsApp for the fastest reply, or send a note below.",
+    "title": "Let's create something beautiful.",
+    "intro": "Questions, custom designs or corporate orders? Message us on WhatsApp, call, or visit the boutique.",
     "instagram": "cuteflowers.ae"
   },
   "faqs": [
     {
-      "q": "Do you deliver on the same day?",
-      "a": "Yes. Orders placed before 6pm are delivered the same day anywhere in Dubai, in the time slot you choose at checkout."
+      "q": "Do you deliver the same day?",
+      "a": "Yes, across the UAE. Order by 6pm for Dubai and Sharjah, or by 2pm for Abu Dhabi and the other emirates."
     },
     {
-      "q": "Which areas do you deliver to?",
-      "a": "We deliver across Dubai. For deliveries to other emirates, please contact us on WhatsApp before ordering."
+      "q": "How much is delivery?",
+      "a": "Free in Dubai on orders over AED 300, otherwise AED 25. Other emirates are AED 45. Express 3-hour delivery in Dubai is AED 35."
     },
     {
       "q": "Can I choose a delivery time?",
-      "a": "You can choose a 3-hour slot: 9am–12pm, 12–3pm, 3–6pm or 6–9pm. Our driver will call the recipient if needed."
+      "a": "Yes. Pick a 2-hour slot between 9am and 10pm at checkout."
     },
     {
-      "q": "Will the flowers look exactly like the photo?",
-      "a": "We always match the style, size and palette shown. Individual stems may vary with the season to make sure every bouquet is as fresh as possible."
+      "q": "Can I add a message?",
+      "a": "Yes. Every order includes a free handwritten card."
     },
     {
-      "q": "Can I add a personal message?",
-      "a": "Of course. Every order includes a free hand-written card. Add your message on the product page or at checkout."
+      "q": "Will my flowers look exactly like the photo?",
+      "a": "We follow every design closely, but flowers are natural and seasonal. If a stem isn't at its best, our florists swap it for one of equal or higher value in the same palette."
     },
     {
-      "q": "How do custom bouquets work?",
-      "a": "Choose a budget, then pick one way to design it: leave it entirely to our florist, choose a colour palette, or choose the flowers you love. We'll send you a photo before delivery."
+      "q": "How do I care for my flowers?",
+      "a": "Keep them away from direct sun and AC vents. For vases, trim the stems and change the water every two days. For boxes, add a little water to the foam every two days."
     },
     {
-      "q": "How should I care for my flowers?",
-      "a": "Trim the stems at an angle, place them in fresh cool water and change it every two days. Keep them away from direct sunlight and AC vents."
+      "q": "Can I order a custom design?",
+      "a": "Yes. Use \"Design your own\", or message us on WhatsApp or Instagram."
     },
     {
-      "q": "What is your refund policy?",
-      "a": "If anything isn't right with your order, message us within 24 hours of delivery with a photo and we'll make it right with a replacement or refund."
+      "q": "Do you do corporate and event flowers?",
+      "a": "Yes, including weekly office flowers, events and gifting. Contact us for a quote."
+    },
+    {
+      "q": "Can I cancel or change my order?",
+      "a": "Changes are free until the arrangement goes into production. Because flowers are perishable, we can't refund orders once delivered, but if something isn't right we'll make it right."
     }
   ],
   "legal": {
     "terms": {
       "title": "Terms of service",
-      "updated": "2026-12-01",
+      "updated": "2026-12-12",
       "sections": [
         {
           "heading": "Orders",
@@ -99,11 +102,11 @@ export const localContent: SiteContent = {
         },
         {
           "heading": "Delivery",
-          "text": "We deliver within Dubai in the slot you choose. If the recipient is unavailable, we will contact them and may leave the order with reception or reschedule, which may carry an extra fee."
+          "text": "We deliver across the UAE in the slot you choose. If the recipient is unavailable, we will contact them and may leave the order with reception or reschedule, which may carry an extra fee."
         },
         {
           "heading": "Cancellations and refunds",
-          "text": "Orders can be cancelled free of charge up to 24 hours before delivery. If something isn't right, contact us within 24 hours of delivery with a photo and we will offer a replacement or refund."
+          "text": "Changes are free until your arrangement goes into production. Because flowers are perishable, orders can't be refunded once delivered, but if something isn't right, contact us within 24 hours with a photo and we will make it right."
         },
         {
           "heading": "Prices",
@@ -113,7 +116,7 @@ export const localContent: SiteContent = {
     },
     "privacy": {
       "title": "Privacy policy",
-      "updated": "2026-12-01",
+      "updated": "2026-12-12",
       "sections": [
         {
           "heading": "What we collect",

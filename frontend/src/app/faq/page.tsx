@@ -11,10 +11,10 @@ export const metadata: Metadata = { title: "Delivery & FAQ" };
 export default async function FaqPage() {
   const { content, shop } = await getCatalog();
   const facts = [
-    { icon: Truck, t: "Same-day delivery", d: "Order before 6pm for delivery today, anywhere in Dubai." },
-    { icon: Clock, t: "3-hour slots", d: "Choose 9am–12pm, 12–3pm, 3–6pm or 6–9pm at checkout." },
-    { icon: Wallet, t: `${formatAED(shop.deliveryFee)} delivery`, d: `Free on orders from ${formatAED(shop.freeDeliveryFrom)}.` },
-    { icon: MapPin, t: "Collect in store", d: "Pick up from our Meydan boutique at no charge." },
+    { icon: Truck, t: "Same-day delivery", d: "Order by 6pm for Dubai and Sharjah, or by 2pm for the other emirates." },
+    { icon: Clock, t: "2-hour slots", d: "Choose any 2-hour slot between 9am and 10pm at checkout." },
+    { icon: Wallet, t: `${formatAED(shop.deliveryFee)} delivery`, d: `In Dubai, free over ${formatAED(shop.freeDeliveryFrom)}. Other emirates AED 45.` },
+    { icon: MapPin, t: "Collect in store", d: "Pick up from our Al Merkadh boutique at no charge." },
   ];
   return (
     <>

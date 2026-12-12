@@ -7,11 +7,11 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { Reveal } from "../Reveal";
 
 const tiles = [
-  { label: "Love & romance", href: "/shop?occasion=love", image: "/images/red-roses.jpg", span: "lg:col-span-2 lg:row-span-2", speed: 60 },
-  { label: "Birthday", href: "/shop?occasion=birthday", image: "/images/pastel-garden.jpg", span: "", speed: 30 },
-  { label: "New baby", href: "/shop?occasion=new-baby", image: "/images/babys-breath.jpg", span: "", speed: 45 },
-  { label: "Thank you", href: "/shop?occasion=thank-you", image: "/images/white-garden.jpg", span: "", speed: 35 },
-  { label: "Congratulations", href: "/shop?occasion=congrats", image: "/images/orchid.jpg", span: "", speed: 50 },
+  { label: "Love & romance", href: "/shop?occasion=love", image: "/images/products/crimson-velvet-bouquet.jpg", span: "lg:col-span-2 lg:row-span-2", speed: 60 },
+  { label: "Birthday", href: "/shop?occasion=birthday", image: "/images/products/peach-blush-bouquet.jpg", span: "", speed: 30 },
+  { label: "New baby", href: "/shop?occasion=new-baby", image: "/images/products/pastel-cloud-hatbox.jpg", span: "", speed: 45 },
+  { label: "Thank you", href: "/shop?occasion=thank-you", image: "/images/products/emerald-whisper-hatbox.jpg", span: "", speed: 35 },
+  { label: "Congratulations", href: "/shop?occasion=congrats", image: "/images/products/violet-reverie-basket.jpg", span: "", speed: 50 },
 ];
 
 function Tile({ t, i }: { t: (typeof tiles)[number]; i: number }) {

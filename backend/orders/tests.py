@@ -28,10 +28,10 @@ class OrderFlowTests(TestCase):
     def payload(self, **over):
         data = {
             "sender_name": "Sara", "sender_phone": "0501234567", "email": "sara@example.com",
-            "recipient_name": "Lina", "recipient_phone": "0559876543", "area": "Meydan",
-            "address": "Azizi Riviera 8, apt 1204", "delivery_date": self.tomorrow, "delivery_slot": "12pm – 3pm",
+            "recipient_name": "Lina", "recipient_phone": "0559876543", "area": "Dubai",
+            "address": "Azizi Riviera 8, apt 1204", "delivery_date": self.tomorrow, "delivery_slot": "1pm – 3pm",
             "card_message": "Happy birthday!", "payment_method": "cod",
-            "items": [{"product": "blush-peony-bouquet", "size": "deluxe", "qty": 2, "add_ons": ["vase"], "unit_price": 1}],
+            "items": [{"product": "blush-rose-dome", "size": "deluxe", "qty": 2, "add_ons": ["chocolate"], "unit_price": 1}],
         }
         data.update(over)
         return data
@@ -41,47 +41,50 @@ class OrderFlowTests(TestCase):
         self.assertEqual(r.status_code, 200)
         p = r.json()["products"][0]
         self.assertEqual(set(p) >= {"slug", "name", "price", "sizes", "image", "type", "palette"}, True)
-        self.assertEqual(p["price"], 320)
-        self.assertEqual(r.json()["shop"]["deliveryFee"], 35)
+        self.assertEqual(p["price"], 950)
+        self.assertEqual(r.json()["shop"]["deliveryFee"], 25)
 
     def test_server_prices_ignore_client(self):
         r = self.api.post("/api/orders", self.payload(), format="json")
         self.assertEqual(r.status_code, 201, r.content)
         body = r.json()
-        # deluxe 464 + vase 75 = 539, × 2 = 1078; over 400 so free delivery
-        self.assertEqual(body["subtotal"], 1078)
+        # deluxe 1375 + chocolates 75 = 1450, × 2 = 2900; over 300 so free delivery
+        self.assertEqual(body["subtotal"], 2900)
         self.assertEqual(body["delivery_fee"], 0)
-        self.assertEqual(body["total"], 1078)
+        self.assertEqual(body["total"], 2900)
         self.assertEqual(body["payment_status"], "on_delivery")
         self.assertEqual(body["card_face"], "signature")
         self.assertTrue(body["number"].startswith("CF-"))
         self.assertEqual(len(mail.outbox), 1)
 
     def test_delivery_fee_below_threshold(self):
-        r = self.api.post("/api/orders", self.payload(items=[{"product": "cloud-nine", "size": "classic"}], payment_method="card"), format="json")
-        self.assertEqual(r.json()["total"], 240 + ShopSettings.load().delivery_fee)
+        s = ShopSettings.load()
+        s.free_delivery_from = 1000
+        s.save()
+        r = self.api.post("/api/orders", self.payload(items=[{"product": "peach-blush-bouquet", "size": "classic"}], payment_method="card"), format="json")
+        self.assertEqual(r.json()["total"], 395 + s.delivery_fee)
         self.assertEqual(r.json()["payment_status"], "pending")
 
     def test_custom_bouquet(self):
-        item = {"custom": {"budget": "b2", "mode": "flowers", "palette": "blush", "flowers": ["Peonies", "Nope"], "occasion": "birthday", "notes": "No lilies"}}
+        item = {"custom": {"budget": "b2", "mode": "flowers", "palette": "blush", "flowers": ["Lilies", "Nope"], "occasion": "birthday", "notes": "No lilies"}}
         r = self.api.post("/api/orders", self.payload(items=[item]), format="json")
         self.assertEqual(r.status_code, 201, r.content)
         line = r.json()["items"][0]
-        self.assertEqual(line["unit_price"], 400)
-        self.assertEqual(line["custom"]["flowers"], ["Peonies"])
+        self.assertEqual(line["unit_price"], 500)
+        self.assertEqual(line["custom"]["flowers"], ["Lilies"])
         self.assertIsNone(line["custom"]["palette"])  # only one way of choosing is kept
         self.assertEqual(line["note"], "No lilies")
         pal = {"custom": {"budget": "b1", "mode": "palette", "palette": "blush", "flowers": ["Roses"]}}
         line = self.api.post("/api/orders", self.payload(items=[pal]), format="json").json()["items"][0]
-        self.assertEqual((line["custom"]["palette"], line["custom"]["flowers"], line["size_label"]), ("Blush", [], "AED 250 – 400 · Blush palette"))
+        self.assertEqual((line["custom"]["palette"], line["custom"]["flowers"], line["size_label"]), ("Blush", [], "AED 350 – 500 · Blush palette"))
         empty = {"custom": {"budget": "b1", "mode": "flowers", "flowers": []}}
         self.assertEqual(self.api.post("/api/orders", self.payload(items=[empty]), format="json").status_code, 400)
 
     def test_rejects_bad_input(self):
         cases = [
             {"items": [{"product": "nope", "size": "classic"}]},
-            {"items": [{"product": "cloud-nine", "size": "huge"}]},
-            {"area": "Abu Dhabi"},
+            {"items": [{"product": "peach-blush-bouquet", "size": "huge"}]},
+            {"area": "Muscat"},
             {"delivery_slot": "midnight"},
             {"delivery_date": (timezone.localdate() - timedelta(days=1)).isoformat()},
             {"items": []},

@@ -48,8 +48,9 @@ class Command(BaseCommand):
             for j, s in enumerate(p["sizes"]):
                 ProductSize.objects.update_or_create(product=product, code=s["id"], defaults={"label": s["label"], "stems": s["stems"], "price": s["price"], "position": j})
             if img_dir and not product.image:
-                src = img_dir / Path(p["image"]).name
+                src = img_dir / p["image"].removeprefix("/images/")
                 if src.exists():
                     with src.open("rb") as f:
                         product.image.save(src.name, File(f), save=True)
+        Product.objects.exclude(slug__in=[p["slug"] for p in data["products"]]).update(is_active=False)
         self.stdout.write(self.style.SUCCESS(f"Catalogue ready: {Product.objects.count()} products."))

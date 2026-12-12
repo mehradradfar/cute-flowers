@@ -11,7 +11,7 @@ export default function ShopPage() {
       <PageHeader
         eyebrow="The collection"
         title="Fresh flowers, beautifully made"
-        intro="Hand-tied bouquets, hatboxes, vases and plants. Every order is made fresh in our Meydan boutique and delivered across Dubai."
+        intro="Roses, boxes, baskets and statement vases. Each one is designed to be the most beautiful thing in the room, and delivered the same day across the UAE."
       />
       <Suspense fallback={<div className="container-x h-96" />}>
         <ShopGrid />

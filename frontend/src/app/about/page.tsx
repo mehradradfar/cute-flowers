@@ -15,11 +15,11 @@ export default async function AboutPage() {
     <>
       <PageHeader eyebrow="Our story" title={about.title} intro={about.intro} />
       <section className="container-x">
-        <ParallaxImage src={about.image || "/images/hero-atelier.jpg"} alt="A florist wrapping a bouquet in the Cute Flowers atelier" className="aspect-[4/3] rounded-[28px] sm:aspect-[16/9] sm:rounded-[40px]" />
+        <ParallaxImage src={about.image || "/images/hero-atelier.jpg"} alt="A Cute Flowers bouquet at sunset in the desert" className="aspect-[4/3] rounded-[28px] sm:aspect-[16/9] sm:rounded-[40px]" />
       </section>
       <section className="container-x grid grid-cols-1 gap-12 py-[clamp(80px,10vw,150px)] lg:grid-cols-2">
         <Reveal>
-          <h2 className="h-display text-[clamp(38px,5vw,68px)] text-primary">A soft, charming and <span className="script">modern</span> florist</h2>
+          <h2 className="h-display text-[clamp(38px,5vw,68px)] text-primary">Luxury isn&apos;t just seen. <span className="script">it&apos;s</span> felt</h2>
         </Reveal>
         <Reveal delay={0.1}>
           <div className="space-y-5 text-[16px] leading-relaxed text-ink-soft sm:text-[17px]">
@@ -42,7 +42,7 @@ export default async function AboutPage() {
       </section>
       <section className="container-x grid grid-cols-1 items-center gap-10 py-[clamp(80px,10vw,150px)] lg:grid-cols-2">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[36px]">
-          <Image src="/images/petal.jpg" alt="Macro of a burgundy petal" fill sizes="(max-width: 1024px) 90vw, 45vw" className="object-cover" />
+          <Image src="/images/products/brand-gift-bag-desert.jpg" alt="A Cute Flowers gift bag in the desert" fill sizes="(max-width: 1024px) 90vw, 45vw" className="object-cover" />
         </div>
         <Reveal>
           <p className="eyebrow">Visit us</p>

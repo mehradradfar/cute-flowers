@@ -130,7 +130,7 @@ export function CheckoutFlow() {
                   <h2 className="h-display text-[28px] text-primary sm:col-span-2">Where and when?</h2>
                   <div><label className="label" htmlFor="ar">Area</label><select id="ar" className="field" value={form.area} onChange={up("area")}>{emirates.map((a) => <option key={a}>{a}</option>)}</select></div>
                   <div><label className="label" htmlFor="dt">Delivery date</label><input id="dt" type="date" min={today} required className="field" value={form.date} onChange={up("date")} /></div>
-                  <div className="sm:col-span-2"><label className="label" htmlFor="ad">Building, apartment or villa</label><input id="ad" required className="field" value={form.address} onChange={up("address")} placeholder="e.g. Azizi Riviera 8, apartment 1204" /></div>
+                  <div className="sm:col-span-2"><label className="label" htmlFor="ad">Building, apartment or villa</label><input id="ad" required className="field" value={form.address} onChange={up("address")} placeholder="e.g. Marina Gate 1, apartment 1204" /></div>
                   <div className="sm:col-span-2">
                     <p className="label">Time slot</p>
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

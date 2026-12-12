@@ -27,7 +27,7 @@ const billa = localFont({ variable: "--font-billa", display: "swap", src: "./fon
 export const metadata: Metadata = {
   title: { default: "Cute Flowers — Boutique florist in Dubai", template: "%s · Cute Flowers" },
   description:
-    "Fresh bouquets, elegant arrangements and custom floral designs from a boutique flower shop in Meydan, Dubai. Same-day delivery across Dubai.",
+    "Luxury flowers and floral gifts from a boutique in Al Merkadh, Dubai. Statement roses, bouquets and gift boxes with same-day delivery across the UAE.",
 };
 
 export const viewport: Viewport = { themeColor: "#380002" };

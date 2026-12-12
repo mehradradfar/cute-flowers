@@ -22,10 +22,10 @@ type Me = { name: string; email: string; phone: string | null };
 type ApiOrder = { number: string; created: string; status: string; status_label: string; total: number; image: string; items: { name: string; size_label: string; qty: number }[] };
 
 const sampleOrders: OrderRow[] = [
-  { id: "CF-482913", date: "2 Dec 2026", status: "Delivered", delivered: true, item: "Blush Peony · Deluxe", total: 464, image: "/images/blush-peony.jpg" },
-  { id: "CF-470255", date: "14 Nov 2026", status: "Delivered", delivered: true, item: "Rose Hatbox · Classic", total: 450, image: "/images/rose-box.jpg" },
+  { id: "CF-482913", date: "2 Dec 2026", status: "Delivered", delivered: true, item: "Blush Rose Dome · Deluxe", total: 1375, image: "/images/products/blush-rose-dome.jpg" },
+  { id: "CF-470255", date: "14 Nov 2026", status: "Delivered", delivered: true, item: "Pastel Cloud Hatbox · Classic", total: 420, image: "/images/products/pastel-cloud-hatbox.jpg" },
 ];
-const sampleAddresses: Address[] = [{ id: 1, label: "Home", area: "Meydan", address: "Azizi Riviera", is_default: true }];
+const sampleAddresses: Address[] = [{ id: 1, label: "Home", area: "Dubai", address: "Dubai Marina, Marina Gate 1", is_default: true }];
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
