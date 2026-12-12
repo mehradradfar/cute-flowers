@@ -49,17 +49,17 @@ export function ProductView({ p }: { p: Product }) {
 
   return (
     <>
-      <section className="container-x pb-20 pt-28 sm:pt-32">
+      <section className="container-x pb-14 pt-24 sm:pb-20 sm:pt-32">
         <Link href="/shop" className="inline-flex items-center gap-1 text-[14px] font-medium text-ink-soft hover:text-primary">
           <ChevronLeft size={16} /> Back to the collection
         </Link>
-        <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="mt-4 grid grid-cols-1 gap-7 sm:mt-6 sm:gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <motion.div
               initial={{ opacity: 0, scale: 0.96, filter: "blur(10px)" }}
               animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
               transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative aspect-[4/5] overflow-hidden rounded-[36px] bg-surface-container"
+              className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-surface-container sm:rounded-[36px]"
             >
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.div
@@ -83,7 +83,7 @@ export function ProductView({ p }: { p: Product }) {
               </AnimatePresence>
               {p.badge && <span className="glass absolute left-4 top-4 rounded-full px-3.5 py-1.5 text-[12px] font-semibold text-primary">{p.badge}</span>}
             </motion.div>
-            <div className="mt-3 grid grid-cols-3 gap-3">
+            <div className="mt-2.5 grid grid-cols-3 gap-2 sm:mt-3 sm:gap-3">
               {views.map((v, i) => (
                 <button
                   key={v.label}
@@ -100,12 +100,12 @@ export function ProductView({ p }: { p: Product }) {
 
           <div>
             <Reveal><p className="eyebrow">{p.type === "Box" ? "Hatbox" : p.type}</p></Reveal>
-            <Reveal delay={0.05}><h1 className="h-display mt-2 text-[clamp(44px,5.5vw,76px)] text-primary">{p.name}</h1></Reveal>
-            <Reveal delay={0.1}><p className="mt-2 text-[18px] text-ink-soft">{p.tagline}</p></Reveal>
-            <Reveal delay={0.15}><p className="mt-6 text-[28px] font-semibold text-ink tabular-nums">{formatAED(total)}</p></Reveal>
-            <Reveal delay={0.2}><p className="mt-5 max-w-xl text-[16px] leading-relaxed text-ink-soft">{p.description}</p></Reveal>
+            <Reveal delay={0.05}><h1 className="h-display mt-2 text-[clamp(42px,5.5vw,76px)] leading-[1] text-primary">{p.name}</h1></Reveal>
+            <Reveal delay={0.1}><p className="mt-2 text-[16px] text-ink-soft sm:text-[18px]">{p.tagline}</p></Reveal>
+            <Reveal delay={0.15}><p className="mt-4 text-[26px] font-semibold sm:mt-6 sm:text-[28px] text-ink tabular-nums">{formatAED(total)}</p></Reveal>
+            <Reveal delay={0.2}><p className="mt-4 max-w-xl text-[15px] leading-relaxed sm:mt-5 sm:text-[16px] text-ink-soft">{p.description}</p></Reveal>
 
-            <div className="mt-9">
+            <div className="mt-7 sm:mt-9">
               <p className="label">Size</p>
               <div className="relative grid rounded-[20px] bg-surface-container p-1.5" style={{ gridTemplateColumns: `repeat(${p.sizes.length}, minmax(0,1fr))` }} role="radiogroup" aria-label="Size">
                 {p.sizes.map((x) => (
@@ -157,16 +157,16 @@ export function ProductView({ p }: { p: Product }) {
               </button>
             </div>
 
-            <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-3 gap-2 sm:mt-8 sm:gap-3">
               {[
                 { icon: Truck, t: "Same-day delivery", d: "Order by 6pm, Dubai" },
                 { icon: PenLine, t: "Hand-written card", d: "Included, free" },
                 { icon: Gift, t: "Signature wrap", d: "Burgundy paper & ribbon" },
               ].map(({ icon: I, t, d }) => (
-                <li key={t} className="rounded-2xl bg-surface-low p-4">
+                <li key={t} className="rounded-2xl bg-surface-low p-3 sm:p-4">
                   <I size={20} strokeWidth={1.5} className="text-primary" />
-                  <p className="mt-2 text-[14px] font-semibold">{t}</p>
-                  <p className="text-[13px] text-ink-soft">{d}</p>
+                  <p className="mt-2 text-[12.5px] font-semibold leading-snug sm:text-[14px]">{t}</p>
+                  <p className="mt-0.5 text-[11.5px] leading-snug text-ink-soft sm:text-[13px]">{d}</p>
                 </li>
               ))}
             </ul>
@@ -191,9 +191,9 @@ export function ProductView({ p }: { p: Product }) {
       </section>
 
       {related.length > 0 && (
-        <section className="container-x pb-28">
+        <section className="container-x pb-16 sm:pb-28">
           <h2 className="h-display text-[clamp(34px,4vw,56px)] text-primary">You may also love</h2>
-          <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-10 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-4">
             {related.map((r, i) => (
               <Reveal key={r.slug} delay={i * 0.06}><ProductCard p={r} /></Reveal>
             ))}

@@ -37,7 +37,7 @@ export function Hero() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a0001]/55 via-[#380002]/25 to-[#1a0001]/75" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(26,0,1,0.55)_100%)]" />
 
-          <motion.div style={{ y: textY, opacity: textOpacity }} className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
+          <motion.div style={{ y: textY, opacity: textOpacity }} className="absolute inset-0 flex flex-col items-start justify-end px-5 pb-[max(120px,16svh)] text-left text-white md:items-center md:justify-center md:px-6 md:pb-0 md:text-center">
             <motion.p
               initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -46,14 +46,14 @@ export function Hero() {
             >
               <Sparkles size={14} /> Same-day delivery across Dubai
             </motion.p>
-            <h1 className="h-display mt-7 max-w-[15ch] text-[clamp(52px,9vw,128px)] drop-shadow-[0_4px_30px_rgba(26,0,1,0.35)]">
+            <h1 className="h-display mt-5 max-w-[11ch] text-[clamp(50px,9vw,128px)] leading-[0.98] md:mt-7 md:max-w-[15ch] drop-shadow-[0_4px_30px_rgba(26,0,1,0.35)]">
               <SplitWords text="Flowers that say it beautifully" immediate delay={0.5} />
             </h1>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/85"
+              className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/85 md:mt-6 md:text-[17px]"
             >
               Fresh bouquets and elegant arrangements, hand-tied in our Meydan boutique for every moment worth remembering.
             </motion.p>
@@ -61,10 +61,10 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-9 flex flex-wrap justify-center gap-3"
+              className="mt-7 grid w-full grid-cols-1 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3 md:mt-9"
             >
-              <Link href="/shop" className="btn bg-white text-primary shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">Shop the collection</Link>
-              <Link href="/custom-order" className="btn glass-clear text-white">Design your bouquet</Link>
+              <Link href="/shop" className="btn h-[52px] bg-white text-primary shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">Shop the collection</Link>
+              <Link href="/custom-order" className="btn h-[52px] glass-clear text-white">Design your bouquet</Link>
             </motion.div>
           </motion.div>
 
@@ -76,7 +76,7 @@ export function Hero() {
 
           <motion.div
             style={{ opacity: textOpacity }}
-            className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[12px] text-white/70"
+            className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 md:flex flex-col items-center gap-2 text-[12px] text-white/70"
           >
             <span>Scroll</span>
             <motion.span animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 1.8 }} className="glass-clear flex h-10 w-10 items-center justify-center rounded-full">

@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { FormErrors } from "@/components/FormErrors";
+import { MobileDock } from "@/components/MobileDock";
 
 const montserrat = localFont({
   variable: "--font-montserrat",
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Nav />
           <main className="flex min-h-[100svh] flex-1 flex-col [&>*:last-child]:flex-1">{children}</main>
           <Footer />
+          <MobileDock />
           <CartDrawer />
         </CartProvider>
         </CatalogProvider>

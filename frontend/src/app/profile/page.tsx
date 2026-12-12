@@ -102,17 +102,17 @@ export default function ProfilePage() {
         </div>
         <button onClick={logout} className="btn btn-ghost"><LogOut size={16} /> Log out</button>
       </div>
-      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
-        <nav className="flex gap-2 overflow-x-auto lg:flex-col" aria-label="Account">
+      <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-8 lg:grid-cols-[260px_1fr]">
+        <nav className="no-scrollbar -mx-5 flex gap-1.5 overflow-x-auto px-5 sm:mx-0 sm:gap-2 sm:px-0 lg:flex-col" aria-label="Account">
           {tabs.map(({ id, label, icon: I }) => (
-            <button key={id} onClick={() => setTab(id)} className="relative flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-[15px] font-medium">
+            <button key={id} onClick={() => setTab(id)} className="relative flex shrink-0 items-center gap-2 rounded-2xl px-3.5 py-3 text-left text-[14px] font-medium sm:gap-3 sm:px-4 sm:py-3.5 sm:text-[15px]">
               {tab === id && <motion.span layoutId="acct" className="absolute inset-0 rounded-2xl bg-primary" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
               <I size={18} strokeWidth={1.6} className={`relative ${tab === id ? "text-white" : "text-primary"}`} />
               <span className={`relative ${tab === id ? "text-white" : ""}`}>{label}</span>
             </button>
           ))}
         </nav>
-        <motion.div key={tab} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="rounded-[32px] bg-surface-low p-6 sm:p-8">
+        <motion.div key={tab} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="rounded-[28px] bg-surface-low p-4 sm:rounded-[32px] sm:p-8">
           {tab === "orders" && (orders.length === 0 ? (
             <div className="py-10 text-center">
               <p className="h-display text-[28px] text-primary">No orders yet</p>

@@ -60,7 +60,7 @@ export function ShopGrid() {
   };
 
   return (
-    <section className="container-x pb-28">
+    <section className="container-x pb-16 sm:pb-28">
       <div className="glass sticky top-[84px] z-30 -mx-2 flex items-center gap-2 rounded-full p-2 sm:top-[92px]">
         <div className="relative min-w-0 flex-1">
           <div ref={rail} onScroll={onRail} className="flex snap-x gap-2 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -131,8 +131,8 @@ export function ShopGrid() {
         )}
       </AnimatePresence>
 
-      <p className="mt-8 text-[14px] text-ink-soft">{list.length} {list.length === 1 ? "design" : "designs"}</p>
-      <motion.div layout className="mt-6 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <p className="mt-6 text-[13px] text-ink-soft sm:mt-8 sm:text-[14px]">{list.length} {list.length === 1 ? "design" : "designs"}</p>
+      <motion.div layout className="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-6 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 xl:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {list.map((p, i) => (
             <motion.div

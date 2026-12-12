@@ -18,12 +18,12 @@ export default function FaqPage() {
     <>
       <PageHeader eyebrow="Delivery & FAQ" title="Everything you need to know" intro="How delivery works, how to care for your flowers and answers to the questions we hear most." />
       <section className="container-x pb-16">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
           {facts.map(({ icon: I, t, d }) => (
-            <div key={t} className="rounded-[28px] bg-surface-low p-6">
+            <div key={t} className="rounded-[24px] bg-surface-low p-4 sm:rounded-[28px] sm:p-6">
               <I size={24} strokeWidth={1.5} className="text-primary" />
-              <p className="mt-4 text-[17px] font-semibold">{t}</p>
-              <p className="mt-1 text-[14px] leading-relaxed text-ink-soft">{d}</p>
+              <p className="mt-3 text-[14.5px] font-semibold sm:mt-4 sm:text-[17px]">{t}</p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-ink-soft sm:text-[14px]">{d}</p>
             </div>
           ))}
         </div>

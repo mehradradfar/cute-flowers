@@ -8,6 +8,7 @@ import { Menu, ShoppingBag, User, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { useCart } from "@/lib/cart";
 import { lockScroll } from "./SmoothScroll";
+import { dockHidden } from "./MobileDock";
 
 const links = [
   { href: "/shop", label: "Shop" },
@@ -93,7 +94,7 @@ export function Nav() {
             </Link>
             <button
               onClick={() => setOpen(true)}
-              className={`btn h-11 min-h-0 px-4 ${overHero ? "bg-white text-primary" : "btn-primary"}`}
+              className={`btn h-11 min-h-0 px-4 ${dockHidden(pathname) ? "" : "max-md:hidden"} ${overHero ? "bg-white text-primary" : "btn-primary"}`}
               aria-label={`Bag, ${count} items`}
             >
               <ShoppingBag size={17} strokeWidth={1.8} />

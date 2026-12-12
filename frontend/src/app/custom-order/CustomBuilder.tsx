@@ -69,7 +69,7 @@ export function CustomBuilder() {
           <Step n={1} title="Your budget">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {budgets.map((x) => (
-                <button key={x.id} onClick={() => setBudget(x.id)} aria-pressed={budget === x.id} className="chip h-14 justify-center text-[15px]">{x.label}</button>
+                <button key={x.id} onClick={() => setBudget(x.id)} aria-pressed={budget === x.id} className="chip h-12 justify-center whitespace-nowrap px-2 text-[13.5px] sm:h-14 sm:text-[15px]">{x.label}</button>
               ))}
             </div>
           </Step>
@@ -183,6 +183,15 @@ export function CustomBuilder() {
             </div>
           </div>
         </aside>
+      </div>
+      <div className="glass-strong fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 flex items-center gap-3 rounded-[26px] p-2 pl-5 md:hidden">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[12px] text-ink-soft">{florist ? "Florist's choice" : mode === "palette" ? `${pal?.label ?? "Your"} palette` : flowers.join(", ") || "Pick your flowers"}</p>
+          <p className="text-[15px] font-semibold text-primary tabular-nums">from {formatAED(b.min)}</p>
+        </div>
+        <button onClick={submit} disabled={!canAdd} className="btn btn-primary h-12 px-6 disabled:opacity-60">
+          {added ? (<><Check size={17} /> Added</>) : "Add to bag"}
+        </button>
       </div>
     </section>
   );

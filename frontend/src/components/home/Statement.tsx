@@ -21,9 +21,9 @@ export function Statement() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.45"] });
   const words = text.split(" ");
   return (
-    <section ref={ref} className="container-x py-[clamp(90px,14vw,200px)]">
-      <p className="eyebrow mb-8">Our philosophy</p>
-      <p className="h-display max-w-[22ch] text-[clamp(34px,5.2vw,72px)] leading-[1.08] text-primary">
+    <section ref={ref} className="container-x py-[clamp(72px,14vw,200px)]">
+      <p className="eyebrow mb-5 sm:mb-8">Our philosophy</p>
+      <p className="h-display max-w-[22ch] text-[clamp(30px,5.2vw,72px)] leading-[1.1] text-primary">
         {words.map((w, i) => (
           <Word key={i} w={w} i={i} n={words.length} progress={scrollYProgress} />
         ))}
