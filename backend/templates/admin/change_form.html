@@ -5,7 +5,7 @@
     <header class="cf-head cf-page-head">
       <div>
         <h1 class="cf-title">{% if add %}New {{ opts.verbose_name }}{% else %}{{ original }}{% endif %}</h1>
-        <p class="cf-sub">{% if add %}Fill in the details, then save.{% else %}{{ opts.verbose_name|capfirst }}{% if original.updated %} · last changed {{ original.updated|timesince }} ago{% endif %}{% endif %}</p>
+        <p class="cf-sub">{% if add %}Fill in the details, then save.{% else %}{% with kind=opts.verbose_name|capfirst name=original|stringformat:"s" %}{% if name != kind %}{{ kind }}{% if original.updated %} · {% endif %}{% endif %}{% endwith %}{% if original.updated %}last changed {{ original.updated|timesince }} ago{% endif %}{% endif %}</p>
       </div>
     </header>
   {% endif %}
