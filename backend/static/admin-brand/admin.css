@@ -225,3 +225,4 @@ a.cf-card:hover { box-shadow: var(--cf-shadow-hover); }
   .cf-products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+#main > div:first-child .bg-white { background: transparent !important; box-shadow: none !important; }
