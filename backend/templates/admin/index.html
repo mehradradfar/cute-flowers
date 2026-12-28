@@ -6,43 +6,117 @@
 
 {% block content %}
 <div class="cf-dash">
-  <div class="cf-hello">
-    <p class="cf-eyebrow">{{ today|date:"l, j F" }}</p>
-    <h1 class="cf-h1">Good {% if request.user.first_name %}day, {{ request.user.first_name }}{% else %}day{% endif %}</h1>
-    {% if awaiting_payment %}<p class="cf-note">{{ awaiting_payment }} card order{{ awaiting_payment|pluralize }} still awaiting payment.</p>{% endif %}
-  </div>
+  <header class="cf-head">
+    <div>
+      <p class="cf-date">{{ today|date:"l j F" }}</p>
+      <h1 class="cf-title">{{ greeting }}, {{ name }}</h1>
+      <p class="cf-sub">{{ summary }}</p>
+    </div>
+    <div class="cf-head-actions">
+      <a class="cf-btn" href="{% url 'admin:content_sitecontent_change' 1 %}"><span class="material-symbols-outlined">edit_note</span>Page text</a>
+      <a class="cf-btn" href="{% url 'admin:catalog_shopsettings_change' 1 %}"><span class="material-symbols-outlined">tune</span>Fees & hours</a>
+      <a class="cf-btn cf-btn-primary" href="{% url 'admin:catalog_product_add' %}"><span class="material-symbols-outlined">add</span>New product</a>
+    </div>
+  </header>
 
-  <div class="cf-kpis">
-    {% for k in kpis %}
-      {% component "unfold/components/card.html" with href=k.link icon=k.icon %}
-        {% component "unfold/components/text.html" %}{{ k.title }}{% endcomponent %}
-        {% component "unfold/components/title.html" %}{{ k.value }}{% endcomponent %}
-      {% endcomponent %}
+  <div class="cf-stats">
+    {% for s in stats %}
+      <a class="cf-card cf-stat" href="{{ s.link }}">
+        <div class="cf-stat-top"><span>{{ s.title }}</span><span class="material-symbols-outlined">{{ s.icon }}</span></div>
+        <div class="cf-stat-value">{{ s.value }}</div>
+        <div class="cf-stat-note{% if s.warn %} is-warn{% endif %}">{{ s.note }}</div>
+      </a>
     {% endfor %}
   </div>
 
-  <div class="cf-cols">
-    <div class="cf-main">
-      {% component "unfold/components/card.html" with title="Today's deliveries" title_icon="local_shipping" %}
-        {% if today_table.rows %}
-          {% component "unfold/components/table.html" with table=today_table card_included=1 %}{% endcomponent %}
-        {% else %}
-          <p class="cf-empty">Nothing left to deliver today.</p>
-        {% endif %}
-      {% endcomponent %}
+  <div class="cf-grid">
+    <div class="cf-col">
+      <section class="cf-card">
+        <div class="cf-card-head">
+          <div><h2>Orders to look after</h2><p>Today and tomorrow, plus new orders. Earliest first.</p></div>
+          <a class="cf-link" href="{{ changelist }}?day=upcoming">All orders</a>
+        </div>
+        {% for o in todo %}
+          <div class="cf-item">
+            <a class="cf-item-main" href="{{ o.url }}">
+              <span class="cf-avatar">{{ o.recipient|slice:":1" }}</span>
+              <span class="cf-item-text">
+                <span class="cf-item-title"><strong>{{ o.recipient }}</strong><span class="cf-muted">{{ o.number }}</span></span>
+                <span class="cf-item-sub">{{ o.items }}</span>
+              </span>
+            </a>
+            <span class="cf-when{% if o.late %} is-late{% elif o.soon %} is-soon{% endif %}">{{ o.when }}</span>
+            <span class="cf-pill cf-{{ o.tone }}">{{ o.status }}</span>
+            {% if o.action %}
+              <form method="post" action="{% url 'admin:orders_order_advance' o.pk %}" class="cf-item-act">
+                {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button class="cf-btn cf-btn-primary cf-btn-sm" type="submit">{{ o.action }}</button>
+              </form>
+            {% endif %}
+          </div>
+        {% empty %}
+          <div class="cf-empty"><span class="material-symbols-outlined">local_florist</span>No orders waiting. New ones show up here.</div>
+        {% endfor %}
+      </section>
+
+      <section class="cf-card">
+        <div class="cf-card-head">
+          <div><h2>New messages</h2><p>From the contact form. Mark them handled once answered.</p></div>
+          <a class="cf-link" href="{% url 'admin:contact_contactmessage_changelist' %}">All messages</a>
+        </div>
+        {% for m in messages_open %}
+          <a class="cf-item cf-item-link" href="{% url 'admin:contact_contactmessage_change' m.pk %}">
+            <span class="cf-item-main">
+              <span class="cf-avatar cf-avatar-soft">{{ m.name|slice:":1" }}</span>
+              <span class="cf-item-text">
+                <span class="cf-item-title"><strong>{{ m.name }}</strong><span class="cf-muted">{{ m.get_topic_display }}</span></span>
+                <span class="cf-item-sub">“{{ m.message|truncatechars:90 }}”</span>
+              </span>
+            </span>
+            <span class="cf-when">{{ m.created|timesince }} ago</span>
+          </a>
+        {% empty %}
+          <div class="cf-empty"><span class="material-symbols-outlined">mark_email_read</span>All caught up.</div>
+        {% endfor %}
+      </section>
     </div>
-    <div class="cf-side">
-      {% component "unfold/components/card.html" with title="By time slot" title_icon="schedule" %}
-        {% for s in slots %}<div class="cf-row"><span>{{ s.delivery_slot }}</span><strong>{{ s.n }}</strong></div>{% empty %}<p class="cf-empty">No deliveries today.</p>{% endfor %}
-      {% endcomponent %}
-      {% component "unfold/components/card.html" with title="New messages" title_icon="mail" %}
-        {% for m in open_messages %}<a class="cf-row cf-link" href="{% url 'admin:contact_contactmessage_change' m.pk %}"><span>{{ m.name }}</span><em>{{ m.created|timesince }} ago</em></a>{% empty %}<p class="cf-empty">All caught up.</p>{% endfor %}
-      {% endcomponent %}
-      {% component "unfold/components/card.html" with title="Quick links" title_icon="bolt" %}
-        <a class="cf-row cf-link" href="{% url 'admin:catalog_product_add' %}"><span>Add a product</span><span class="material-symbols-outlined">add</span></a>
-        <a class="cf-row cf-link" href="{% url 'admin:content_sitecontent_change' 1 %}"><span>Edit home page text</span><span class="material-symbols-outlined">edit</span></a>
-        <a class="cf-row cf-link" href="{% url 'admin:catalog_shopsettings_change' 1 %}"><span>Delivery fee & hours</span><span class="material-symbols-outlined">tune</span></a>
-      {% endcomponent %}
+
+    <div class="cf-col">
+      <section class="cf-card">
+        <div class="cf-card-head"><div><h2>Where orders are</h2><p>Open orders by step.</p></div></div>
+        <div class="cf-bars">
+          {% for p in pipeline %}
+            <a class="cf-bar-row" href="{{ p.link }}">
+              <span>{{ p.label }}</span>
+              <span class="cf-bar"><i style="width: {{ p.pct }}%"></i></span>
+              <strong>{{ p.n }}</strong>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cf-card">
+        <div class="cf-card-head"><div><h2>New orders</h2><p>Last 14 days · {{ days_total }} in all</p></div></div>
+        <div class="cf-chart" role="img" aria-label="New orders per day for the last 14 days">
+          {% for d in days %}<span class="cf-col-bar{% if forloop.last %} is-today{% endif %}" style="height: {{ d.pct }}%" title="{{ d.day|date:'D j M' }}: {{ d.n }}"></span>{% endfor %}
+        </div>
+        <div class="cf-chart-axis"><span>{{ days.0.day|date:"j M" }}</span><span>Today</span></div>
+      </section>
+
+      <section class="cf-card">
+        <div class="cf-card-head">
+          <div><h2>Waiting on payment</h2><p>Card and Apple Pay orders not paid yet.</p></div>
+          <a class="cf-link" href="{{ changelist }}?payment_status__exact=pending">Orders</a>
+        </div>
+        {% for a in awaiting %}
+          <a class="cf-item cf-item-link" href="{{ a.url }}">
+            <span class="cf-item-text"><span class="cf-item-title"><strong>{{ a.number }}</strong></span><span class="cf-item-sub">{{ a.who }}</span></span>
+            <strong class="cf-money">AED {{ a.total }}</strong>
+          </a>
+        {% empty %}
+          <div class="cf-empty">Nothing waiting.</div>
+        {% endfor %}
+      </section>
     </div>
   </div>
 </div>

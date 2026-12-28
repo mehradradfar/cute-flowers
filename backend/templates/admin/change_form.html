@@ -1,0 +1,13 @@
+{% extends "admin/change_form.html" %}
+{# A large page title above every edit page. #}
+{% block content %}
+  {% if not is_popup %}
+    <header class="cf-head cf-page-head">
+      <div>
+        <h1 class="cf-title">{% if add %}New {{ opts.verbose_name }}{% else %}{{ original }}{% endif %}</h1>
+        <p class="cf-sub">{% if add %}Fill in the details, then save.{% else %}{{ opts.verbose_name|capfirst }}{% if original.updated %} · last changed {{ original.updated|timesince }} ago{% endif %}{% endif %}</p>
+      </div>
+    </header>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

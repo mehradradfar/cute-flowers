@@ -1,5 +1,8 @@
 from django.contrib import admin, messages
-from django.shortcuts import render
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import path, reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils import timezone
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.decorators import action, display
@@ -125,6 +128,27 @@ class OrderAdmin(ModelAdmin):
 
     def has_add_permission(self, request):
         return False  # orders come from the website, which prices them
+
+    def get_urls(self):
+        return [
+            path("<int:pk>/advance/", self.admin_site.admin_view(self.advance_view), name="orders_order_advance"),
+        ] + super().get_urls()
+
+    def advance_view(self, request, pk):
+        """One click on the dashboard moves an order to its next step (arranging, ready, out, delivered)."""
+        from config.dashboard import NEXT_STEP
+
+        order = get_object_or_404(Order, pk=pk)
+        if request.method != "POST" or not self.has_change_permission(request, order):
+            raise PermissionDenied
+        step = NEXT_STEP.get(order.status)
+        if step:
+            order.set_status(step[0], note=f"by {request.user}")
+            messages.success(request, f"{order.number} is now “{order.get_status_display()}”.")
+        back = request.POST.get("next", "")
+        if not url_has_allowed_host_and_scheme(back, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+            back = reverse("admin:index")
+        return redirect(back)
 
     def save_model(self, request, obj, form, change):
         status_changed = change and "status" in form.changed_data
