@@ -33,7 +33,9 @@ body { color: var(--cf-ink); letter-spacing: -0.006em; -webkit-font-smoothing: a
 #main, #main > div:first-child { background: transparent !important; border: 0 !important; }
 #main > div:first-child { margin-bottom: 0 !important; }
 #main > div:first-child .container { height: 56px; }
-#main h1 a, #main h1 { color: var(--cf-ink-2); font-weight: 500; }
+#main > div:first-child h1, #main > div:first-child h1 a { color: var(--cf-ink-2); font-weight: 500; }
+#content { display: flex; flex-direction: column; }
+#content > .cf-page-head { order: -1; }
 ::selection { background: color-mix(in srgb, var(--cf-tint) 18%, transparent); }
 :focus-visible { outline: 2px solid color-mix(in srgb, var(--cf-tint) 55%, transparent) !important; outline-offset: 2px; }
 
@@ -80,19 +82,30 @@ body { color: var(--cf-ink); letter-spacing: -0.006em; -webkit-font-smoothing: a
 #content input:focus, #content textarea:focus, #content select:focus {
   box-shadow: inset 0 0 0 1.5px var(--cf-tint), 0 0 0 4px color-mix(in srgb, var(--cf-tint) 10%, transparent) !important; outline: none !important;
 }
-#changelist-search, #changelist-search > div, #changelist-search label { background: #fff !important; border-radius: 10px !important; border-color: transparent !important; box-shadow: inset 0 0 0 1px var(--cf-line); }
+#changelist-search, #changelist-search > div, #changelist-search label { background: #fff !important; border-radius: 999px !important; border-color: transparent !important; }
+#changelist-search { box-shadow: var(--cf-shadow); }
+#changelist-search input, #content #searchbar { box-shadow: none !important; background: transparent !important; }
 #content input[type="checkbox"] { border-radius: 5px !important; }
 
 /* buttons: unfold's primary buttons become pills */
 #content button[type="submit"], #main button[name="_save"], #main [type="submit"][name], .addlink,
 #content a[class*="bg-primary-600"], #content button[class*="bg-primary-600"] { border-radius: 999px !important; }
-#main [class*="bg-primary-600"] { background-color: var(--cf-tint) !important; border-color: var(--cf-tint) !important; }
-#main [class*="bg-primary-600"]:hover { background-color: var(--cf-tint-dark) !important; }
+#main a[class^="bg-primary-600"], #main a[class*=" bg-primary-600"], #main button[class^="bg-primary-600"], #main button[class*=" bg-primary-600"] { background-color: var(--cf-tint) !important; border-color: var(--cf-tint) !important; }
+#main a[class*=" bg-primary-600"]:hover, #main button[class*=" bg-primary-600"]:hover { background-color: var(--cf-tint-dark) !important; }
 /* the header's square "+" duplicates the "New …" button in our page titles */
 #main > div:first-child .addlink { display: none !important; }
 
 /* tabs on edit pages (General / Sizes / Photos) */
-#content [class*="tab-list"], #content nav:has(> a[href^="#"]) { gap: 2px; }
+#tabs-items { background: var(--cf-surface) !important; box-shadow: var(--cf-shadow); border-radius: 999px !important; padding: 4px !important; }
+#tabs-items > a { border-radius: 999px !important; padding: 6px 14px !important; color: var(--cf-ink-2); }
+#tabs-items > a.active { background: var(--cf-tint) !important; color: #fff !important; box-shadow: none !important; }
+/* fieldset inner panel: one card, light row dividers */
+#content fieldset .form-rows, #content .module .form-rows { box-shadow: none !important; border: 0 !important; }
+#content .form-row, #content .field-line { border-color: var(--cf-line) !important; border-style: solid !important; }
+#content label { font-weight: 500 !important; color: var(--cf-ink-2) !important; }
+/* History and other header links as pills */
+#main > div:first-child *:has(> a[href$="/history/"]) { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+#main > div:first-child a[href$="/history/"] { border-radius: 999px; background: var(--cf-surface); box-shadow: inset 0 0 0 1px var(--cf-line-strong); height: 36px; padding: 0 14px !important; font-weight: 500; }
 
 /* status labels from unfold (@display(label=…)) as soft pills with a dot */
 #result_list td span[class*="rounded-"][class*="bg-"][class*="text-"] {
@@ -173,7 +186,7 @@ a.cf-card:hover { box-shadow: var(--cf-shadow-hover); }
 .cf-bar-row { display: grid; grid-template-columns: 128px minmax(0, 1fr) 28px; align-items: center; gap: 12px; font-size: 13px; color: var(--cf-ink); padding: 5px 0; border-radius: 8px; }
 .cf-bar-row strong { text-align: end; font-variant-numeric: tabular-nums; }
 .cf-bar { height: 10px; border-radius: 999px; background: var(--cf-lane); overflow: hidden; }
-.cf-bar i { display: block; height: 100%; background: var(--cf-tint); border-radius: 999px; min-width: 4px; transition: width 0.4s var(--cf-ease); }
+.cf-bar i { display: block; height: 100%; background: var(--cf-tint); border-radius: 999px; transition: width 0.4s var(--cf-ease); }
 .cf-chart { display: flex; align-items: flex-end; gap: 6px; height: 110px; padding: 6px 20px 0; }
 .cf-col-bar { flex: 1; background: color-mix(in srgb, var(--cf-tint) 70%, white); border-radius: 4px 4px 1px 1px; min-height: 3px; }
 .cf-col-bar.is-today { background: var(--cf-tint); }
@@ -195,6 +208,7 @@ a.cf-card:hover { box-shadow: var(--cf-shadow-hover); }
 .cf-product:hover .cf-product-photo img { transform: scale(1.03); }
 .cf-product-body { display: flex; flex-direction: column; gap: 2px; padding: 12px 6px 6px; }
 .cf-product-name { font-size: 15px; font-weight: 600; color: var(--cf-ink); letter-spacing: -0.01em; }
+.cf-product-foot > span:first-child { white-space: nowrap; }
 .cf-product-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; color: var(--cf-ink-2); }
 .cf-product-check { position: absolute; top: 16px; inset-inline-start: 16px; z-index: 2; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; background: rgb(255 255 255 / 0.92); box-shadow: var(--cf-shadow); opacity: 0; transition: opacity 0.15s; cursor: pointer; }
 .cf-product:hover .cf-product-check, .cf-product-check:has(input:checked), .cf-product-check:focus-within { opacity: 1; }
