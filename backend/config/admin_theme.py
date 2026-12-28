@@ -30,19 +30,26 @@ UNFOLD = {
     "SITE_SYMBOL": "local_florist",
     "SITE_LOGO": lambda request: static("admin-brand/logo.svg"),
     "SITE_FAVICONS": [{"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("admin-brand/favicon.svg")}],
+    "THEME": "light",  # light only: no dark mode, no theme switch
     "SHOW_HISTORY": True,
     "SHOW_VIEW_ON_SITE": False,
     "DASHBOARD_CALLBACK": "config.dashboard.dashboard",
     "STYLES": [lambda request: static("admin-brand/admin.css")],
     "LOGIN": {"image": lambda request: static("admin-brand/login.jpg")},
     "COLORS": {
+        # Warm neutrals: a beige canvas with white cards on top (same idea as the Persimon CMS).
         "base": {
-            "50": "#fcfaf9", "100": "#f6f1f0", "200": "#ebe2e1", "300": "#dacdcc", "400": "#a8999a",
-            "500": "#7d6d6e", "600": "#5c4a4b", "700": "#463637", "800": "#2e2122", "900": "#1f0a0b", "950": "#140506",
+            "50": "#f6f3f0", "100": "#efebe7", "200": "#e5dfda", "300": "#d4ccc6", "400": "#aba29c",
+            "500": "#857b76", "600": "#6e6662", "700": "#4d4542", "800": "#2f2a28", "900": "#1c1a1a", "950": "#121010",
         },
         "primary": {
             "50": "#fdf4f4", "100": "#fbe6e7", "200": "#f5cdd0", "300": "#eba6ab", "400": "#d9737b",
             "500": "#b84a54", "600": "#93303b", "700": "#74202a", "800": "#560f17", "900": "#380002", "950": "#230001",
+        },
+        "font": {
+            "subtle-light": "var(--color-base-500)", "subtle-dark": "var(--color-base-400)",
+            "default-light": "var(--color-base-700)", "default-dark": "var(--color-base-300)",
+            "important-light": "var(--color-base-900)", "important-dark": "var(--color-base-100)",
         },
     },
     "SIDEBAR": {
